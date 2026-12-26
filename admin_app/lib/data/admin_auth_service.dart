@@ -24,7 +24,7 @@ class AdminAuthService {
     // a fresh sign-in already yields a fresh token, and the admins/{uid}
     // doc check below covers claim staleness anyway.
     final token = await user.getIdTokenResult();
-    if (token.claims['admin'] == true) return true;
+    if (token.claims?['admin'] == true) return true;
     final doc = await _db.collection(Collections.admins).doc(user.uid).get();
     return doc.exists;
   }
