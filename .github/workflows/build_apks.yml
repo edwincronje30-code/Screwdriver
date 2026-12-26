@@ -36,6 +36,13 @@
 #    `AdminApp-APK` (each is a .zip containing app-release.apk).
 #    Manual runs: Actions -> Build APKs -> Run workflow -> Run workflow.
 #
+#    PERMANENT DOWNLOAD LINKS (no artifact expiry / traffic caps):
+#    Job 3 also publishes both APKs to a GitHub Release on every run —
+#    repo -> Releases -> the newest "Test APKs" release. Public repos get
+#    unlimited standard Actions minutes and release assets up to 2 GB each
+#    with unlimited download bandwidth (GitHub fair-use policy aside), so
+#    distribute test APKs from Releases, not expiring Artifacts.
+#
 # NOTE: until a release keystore is configured (key.properties + keystore
 # secrets â€” a later step), these release APKs are signed with the debug key:
 # fine for installing/testing on phones, NOT for publishing to Google Play.
@@ -49,7 +56,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # needed to publish the APK GitHub Release (Job 3)
 
 jobs:
   # ---------------------------------------------------------------------------
@@ -211,4 +218,54 @@ jobs:
           name: AdminApp-APK
           path: admin_app/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+
+  # ---------------------------------------------------------------------------
+  # Job 3: publish both APKs as a permanent GitHub Release download.
+  # Releases have no expiry and effectively unlimited download traffic on a
+  # public repo (assets up to 2 GB each) — unlike Actions artifacts, which
+  # expire after 90 days and count against storage quotas.
+  # ---------------------------------------------------------------------------
+  publish-release:
+    name: Publish APKs to GitHub Release
+    runs-on: ubuntu-latest
+    needs: [build-main, build-admin]
+
+    steps:
+      - name: Download MainApp APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: MainApp-APK
+          path: release-assets/main
+
+      - name: Download AdminApp APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: AdminApp-APK
+          path: release-assets/admin
+
+      - name: Rename APKs for distribution
+        run: |
+          mv release-assets/main/app-release.apk release-assets/SA-Listings-Main.apk
+          mv release-assets/admin/app-release.apk release-assets/SA-Listings-Admin.apk
+          ls -lh release-assets/*.apk
+
+      - name: Publish GitHub Release with both APKs
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: test-apks-build-${{ github.run_number }}
+          name: Test APKs (build ${{ github.run_number }})
+          body: |
+            ## Test APKs — build ${{ github.run_number }}
+
+            Built automatically from commit ${{ github.sha }}.
+
+            - **SA-Listings-Main.apk** — public app + Advertiser Portal
+            - **SA-Listings-Admin.apk** — private owner admin app (keep off public devices)
+
+            Debug-key signed test builds: install directly on Android
+            (allow "install unknown apps" for your browser/files app).
+          prerelease: true
+          files: |
+            release-assets/SA-Listings-Main.apk
+            release-assets/SA-Listings-Admin.apk
 
