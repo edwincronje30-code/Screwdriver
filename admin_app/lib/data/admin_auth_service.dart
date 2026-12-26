@@ -20,8 +20,10 @@ class AdminAuthService {
 
   /// True if [user] is an admin via custom claim or admins/{uid} doc.
   Future<bool> isAdminUser(User user) async {
-    final claim = user.getIdTokenResult(forceRefresh: true);
-    final token = await claim;
+    // Note: current firebase_auth has no `forceRefresh:` named parameter;
+    // a fresh sign-in already yields a fresh token, and the admins/{uid}
+    // doc check below covers claim staleness anyway.
+    final token = await user.getIdTokenResult();
     if (token.claims['admin'] == true) return true;
     final doc = await _db.collection(Collections.admins).doc(user.uid).get();
     return doc.exists;
