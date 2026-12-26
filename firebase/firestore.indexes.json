@@ -48,13 +48,6 @@
         { "fieldPath": "subscriptionStatus", "order": "ASCENDING" },
         { "fieldPath": "paidUntil", "order": "ASCENDING" }
       ]
-    },
-    {
-      "collectionGroup": "advertisers",
-      "queryScope": "COLLECTION",
-      "fields": [
-        { "fieldPath": "username", "order": "ASCENDING" }
-      ]
     }
   ],
   "fieldOverrides": []
