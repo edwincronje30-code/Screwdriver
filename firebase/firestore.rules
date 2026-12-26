@@ -1,0 +1,180 @@
+rules_version = '2';
+
+// SA Listings — Firestore security rules
+// Collections: advertisers, listings, usernames, admins, locations
+//
+// Visibility model:
+//  - Single-doc get: checks the advertiser doc directly via get().
+//  - List/query: Firestore cannot prove a cross-document get() for every
+//    doc in a query result, so public list reads require denormalised
+//    fields ON the listing doc (advertiserSubscriptionStatus /
+//    advertiserPaidUntil). Those fields are server-maintained only
+//    (Cloud Function / Admin SDK syncs them from the advertiser doc).
+//    Clients can never write them (enforced below).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true)
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function advertiserDoc(uid) {
+      return get(/databases/$(database)/documents/advertisers/$(uid)).data;
+    }
+
+    // Advertiser exists, is active and paid-up right now.
+    function advertiserIsPaidActive(uid) {
+      let adv = advertiserDoc(uid);
+      return adv.subscriptionStatus == 'active' && adv.paidUntil > request.time;
+    }
+
+    // ---------- admins ----------
+    // Managed ONLY via Firebase Console / Admin SDK (bootstrap problem:
+    // rules must not let a user promote themselves). Client writes denied.
+    match /admins/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow write: if false;
+    }
+
+    // ---------- usernames/{username} -> {uid, email} ----------
+    // Doc-ID uniqueness gives us unique usernames for free.
+    match /usernames/{username} {
+      allow get: if true; // needed pre-login to resolve username -> email
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        || (signedIn()
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.email is string
+          && request.resource.data.email.size() > 0);
+      allow update: if isAdmin()
+        || (signedIn() && request.resource.data.uid == request.auth.uid
+            && resource.data.uid == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // ---------- advertisers/{uid} ----------
+    match /advertisers/{uid} {
+      allow get: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow list: if isAdmin();
+
+      // Self-registration starts expired/unpaid. An admin (admin app)
+      // may create an account for a customer with any initial paid
+      // period — that is the only client path allowed to set
+      // subscriptionStatus / paidUntil / lastPaymentDate on create.
+      allow create: if isAdmin()
+        || (signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.uid == uid
+          && request.resource.data.subscriptionStatus == 'expired'
+          && request.resource.data.paidUntil <= request.time
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.username is string
+          && request.resource.data.username.size() >= 3
+          && request.resource.data.email is string
+          && request.resource.data.businessName is string);
+
+      // Owner edits profile fields only. Subscription/payment fields and
+      // email/uid/createdAt are immutable to the client.
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+          && request.resource.data.uid == resource.data.uid
+          && request.resource.data.email == resource.data.email
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.subscriptionStatus == resource.data.subscriptionStatus
+          && request.resource.data.paidUntil == resource.data.paidUntil
+          && request.resource.data.lastPaymentDate == resource.data.get('lastPaymentDate', null));
+
+      allow delete: if isAdmin();
+
+      // Payment history: advertisers/{uid}/payments/{paymentId}
+      // {amount (ZAR number), currency, paidUntilAfter, daysAdded,
+      //  previousPaidUntil, createdAt, recordedByUid, method, note}
+      // Written only by admin actions in the admin app.
+      match /payments/{paymentId} {
+        allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+        allow create, update, delete: if isAdmin();
+      }
+    }
+
+    // ---------- listings/{listingId} ----------
+    match /listings/{listingId} {
+      function isOwner() {
+        return signedIn() && resource.data.advertiserUid == request.auth.uid;
+      }
+
+      // Single-doc read: check the live advertiser doc.
+      function publicVisibleLive() {
+        return resource.data.isActive == true
+          && advertiserIsPaidActive(resource.data.advertiserUid);
+      }
+
+      // Query/list read: check denormalised fields on the listing itself
+      // (updated by a Cloud Function whenever the advertiser changes).
+      function publicVisibleDenorm() {
+        return resource.data.isActive == true
+          && resource.data.get('advertiserSubscriptionStatus', '') == 'active'
+          && resource.data.get('advertiserPaidUntil', timestamp.date(1970, 1, 1)) > request.time;
+      }
+
+      function validListingData(data) {
+        return data.title is string && data.title.size() > 0 && data.title.size() <= 200
+          && data.description is string && data.description.size() <= 10000
+          && data.services is list && data.services.size() <= 30
+          && data.province is string && data.province.size() > 0
+          && data.city is string && data.city.size() > 0
+          && data.suburb is string
+          && data.imageUrls is list && data.imageUrls.size() <= 6
+          && data.isActive is bool;
+      }
+
+      allow get: if isAdmin() || isOwner() || publicVisibleLive() || publicVisibleDenorm();
+
+      // Owner listing own docs is provable when the query filters
+      // advertiserUid == request.auth.uid (the app always does this).
+      allow list: if isAdmin()
+        || publicVisibleDenorm()
+        || (signedIn() && resource.data.advertiserUid == request.auth.uid);
+
+      allow create: if signedIn()
+        && request.resource.data.advertiserUid == request.auth.uid
+        && validListingData(request.resource.data)
+        && request.resource.data.updatedAt == request.time
+        // Server-maintained fields: clients must not set them.
+        && !('advertiserSubscriptionStatus' in request.resource.data)
+        && !('advertiserPaidUntil' in request.resource.data);
+
+      allow update: if isAdmin()
+        || (signedIn()
+          && resource.data.advertiserUid == request.auth.uid
+          && request.resource.data.advertiserUid == resource.data.advertiserUid
+          && validListingData(request.resource.data)
+          // Denormalised subscription fields are immutable to clients.
+          && request.resource.data.get('advertiserSubscriptionStatus', '') == resource.data.get('advertiserSubscriptionStatus', '')
+          && request.resource.data.get('advertiserPaidUntil', timestamp.date(1970, 1, 1)) == resource.data.get('advertiserPaidUntil', timestamp.date(1970, 1, 1)));
+
+      allow delete: if isAdmin() || isOwner();
+    }
+
+    // ---------- locations (optional Firestore copy) ----------
+    // Primary source is the bundled JSON asset; this collection, if
+    // seeded, is public reference data.
+    match /locations/{document=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Default deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

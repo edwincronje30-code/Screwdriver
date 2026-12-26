@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// SA Listings — Cloud Storage rules
+// Path layout: listings/{advertiserUid}/{listingId}/{fileName}
+// Public read of an image requires the listing to be active AND the
+// advertiser subscription active + paid-up (cross-service firestore.get).
+// NOTE: on first deploy of rules using firestore.get(), the Firebase
+// Console/CLI prompts to grant the Storage service account permission
+// to read Firestore — accept it. Max 2 Firestore docs per evaluation.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true)
+        || firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(advertiserUid) {
+      return signedIn() && request.auth.uid == advertiserUid;
+    }
+
+    function listingIsPublicPaid(listingId) {
+      let listing = firestore.get(/databases/(default)/documents/listings/$(listingId)).data;
+      let adv = firestore.get(/databases/(default)/documents/advertisers/$(listing.advertiserUid)).data;
+      return listing.isActive == true
+        && adv.subscriptionStatus == 'active'
+        && adv.paidUntil > request.time;
+    }
+
+    function validImage() {
+      return request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /listings/{advertiserUid}/{listingId}/{fileName} {
+      allow get, list: if isAdmin()
+        || isOwner(advertiserUid)
+        || listingIsPublicPaid(listingId);
+
+      allow create, update: if isOwner(advertiserUid) && validImage();
+      allow delete: if isAdmin() || isOwner(advertiserUid);
+    }
+
+    // Default deny everything else.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

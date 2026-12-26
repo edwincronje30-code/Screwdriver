@@ -1,0 +1,2658 @@
+﻿{
+    "version":  1,
+    "country":  "ZA",
+    "provinces":  [
+                      {
+                          "name":  "Eastern Cape",
+                          "code":  "EC",
+                          "cities":  [
+                                         {
+                                             "name":  "Gqeberha (Port Elizabeth)",
+                                             "suburbs":  [
+                                                             "Algoa Park",
+                                                             "Beachview",
+                                                             "Birkby",
+                                                             "Bowers Park",
+                                                             "Chatty",
+                                                             "Cotswold",
+                                                             "Fernglen",
+                                                             "Gelvandale",
+                                                             "Humewood",
+                                                             "Kamma Heights",
+                                                             "Kensington",
+                                                             "Korsten",
+                                                             "KwaZakhele",
+                                                             "Linton Grange",
+                                                             "Malabar",
+                                                             "Mill Park",
+                                                             "Motherwell",
+                                                             "New Brighton",
+                                                             "North End",
+                                                             "Paradise Beach",
+                                                             "Rowallan Park",
+                                                             "Salsoneville",
+                                                             "Sherwood",
+                                                             "South End",
+                                                             "Summerstrand",
+                                                             "Sunridge Park",
+                                                             "Uitenhage Central",
+                                                             "Walmer",
+                                                             "Westbrook",
+                                                             "Zwide"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "East London",
+                                             "suburbs":  [
+                                                             "Abbottsford",
+                                                             "Amalinda",
+                                                             "Arcadia",
+                                                             "Balmoral",
+                                                             "Beacon Bay",
+                                                             "Berlyn",
+                                                             "Bonza Bay",
+                                                             "Boornia",
+                                                             "Braehae",
+                                                             "Cambridge",
+                                                             "Chintsa",
+                                                             "Dickinson",
+                                                             "Duncan Village",
+                                                             "Gonubie",
+                                                             "Gordon\u0027s Bay",
+                                                             "Leaches Bay",
+                                                             "Mdantsane",
+                                                             "Nahoon",
+                                                             "Nuaroo",
+                                                             "Ocean View",
+                                                             "Palm Ridge",
+                                                             "Pefferville",
+                                                             "Scenery Park",
+                                                             "Selborne",
+                                                             "Southernwood",
+                                                             "Stirling",
+                                                             "Vincent"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Makhanda (Grahamstown)",
+                                             "suburbs":  [
+                                                             "Cradock",
+                                                             "Fingal",
+                                                             "Fort England",
+                                                             "Happy Valley",
+                                                             "Hlalani",
+                                                             "Rhodes",
+                                                             "Southwell",
+                                                             "Tantyi"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Mthatha",
+                                             "suburbs":  [
+                                                             "Cicira",
+                                                             "Corana",
+                                                             "KwaJomane",
+                                                             "Mbuqwana",
+                                                             "Ngangelizwe",
+                                                             "Northcrest",
+                                                             "Umtata Central",
+                                                             "Zimbane"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Komani (Queenstown)",
+                                             "suburbs":  [
+                                                             "Mlungisi",
+                                                             "Queenstown Central",
+                                                             "Thembisa"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Jeffreys Bay",
+                                             "suburbs":  [
+                                                             "Aston Bay",
+                                                             "Cape St Francis",
+                                                             "Dolphin Beach",
+                                                             "JBay Central",
+                                                             "Pellsrus",
+                                                             "Seal Point"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Aliwal North",
+                                             "suburbs":  [
+                                                             "Aliwal North Central",
+                                                             "Donea"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Cradock",
+                                             "suburbs":  [
+                                                             "Cradock Central",
+                                                             "Lingelhile",
+                                                             "Michau Street"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Graaff-Reinet",
+                                             "suburbs":  [
+                                                             "Graaff-Reinet Central",
+                                                             "Old Town"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "King William\u0027s Town",
+                                             "suburbs":  [
+                                                             "Braamfontein",
+                                                             "Dishoek",
+                                                             "King William\u0027s Town Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Kirkwood",
+                                             "suburbs":  [
+                                                             "Kirkwood Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Komatipoort",
+                                             "suburbs":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Port Alfred",
+                                             "suburbs":  [
+                                                             "Bathurst",
+                                                             "Port Alfred Central",
+                                                             "Riverbend"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Qonce",
+                                             "suburbs":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Butterworth",
+                                             "suburbs":  [
+                                                             "Butterworth Central",
+                                                             "EZIBELENI"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Lusikisiki",
+                                             "suburbs":  [
+
+                                                         ]
+                                         }
+                                     ]
+                      },
+                      {
+                          "name":  "Free State",
+                          "code":  "FS",
+                          "cities":  [
+                                         {
+                                             "name":  "Bloemfontein",
+                                             "suburbs":  [
+                                                             "Baimmershoek",
+                                                             "Bergman",
+                                                             "Boyden",
+                                                             "Brandwag",
+                                                             "Dan Pienaar",
+                                                             "De Aar",
+                                                             "Ehrlich Park",
+                                                             "Ficksburg",
+                                                             "Fleurdal",
+                                                             "Free State University",
+                                                             "Gardenia Park",
+                                                             "General De Wet",
+                                                             "Heuwelsig",
+                                                             "Hilton",
+                                                             "Hoffman Park",
+                                                             "Jacobsdal",
+                                                             "Kagiso",
+                                                             "Lagezicht",
+                                                             "Langenhoven Park",
+                                                             "Mangaung",
+                                                             "Naval Hill",
+                                                             "Old East",
+                                                             "Oranjesig",
+                                                             "Parel Vallei",
+                                                             "Park West",
+                                                             "Rietfontein",
+                                                             "Sezamele",
+                                                             "Spitskop",
+                                                             "Universitas",
+                                                             "Uvinza",
+                                                             "Westdene",
+                                                             "Wilgehof",
+                                                             "Willow Park",
+                                                             "Willows"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Welkom",
+                                             "suburbs":  [
+                                                             "Flamingo Park",
+                                                             "Jan Hofmeyer",
+                                                             "Naudeville",
+                                                             "Riebeeckstad",
+                                                             "Simmerand",
+                                                             "Steynsrus",
+                                                             "Welkom Central",
+                                                             "Whaley Road"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Kroonstad",
+                                             "suburbs":  [
+                                                             "Anneks",
+                                                             "Brent Park",
+                                                             "Die Kop",
+                                                             "Kroon Park",
+                                                             "Kroonstad Central",
+                                                             "Maokeng",
+                                                             "Northcrest"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Bethlehem",
+                                             "suburbs":  [
+                                                             "Bethlehem Central",
+                                                             "Bohlokong",
+                                                             "Dihlabeng"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Sasolburg",
+                                             "suburbs":  [
+                                                             "Deneysville",
+                                                             "Oranjeville",
+                                                             "Sasolburg Central",
+                                                             "Steenok"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Phuthaditjhaba",
+                                             "suburbs":  [
+                                                             "Ha-Rankwet",
+                                                             "Lejwaneng",
+                                                             "Mphohadi",
+                                                             "Phuthaditjhaba Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Botshabelo",
+                                             "suburbs":  [
+                                                             "Botshabelo Central",
+                                                             "Section A",
+                                                             "Section R"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "QwaQwa",
+                                             "suburbs":  [
+                                                             "Bolata",
+                                                             "Frankfort",
+                                                             "Makeneng",
+                                                             "Namahadi"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Ficksburg",
+                                             "suburbs":  [
+                                                             "Ficksburg Central",
+                                                             "Meqheleng"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Harrismith",
+                                             "suburbs":  [
+                                                             "Harrismith Central",
+                                                             "Tshiame"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Odendaalsrus",
+                                             "suburbs":  [
+                                                             "Kutlwanong",
+                                                             "Odendaalsrus Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Virginia",
+                                             "suburbs":  [
+                                                             "Virginia Central",
+                                                             "Harmonia",
+                                                             "Saaiplaas"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Heilbron",
+                                             "suburbs":  [
+
+                                                         ]
+                                         }
+                                     ]
+                      },
+                      {
+                          "name":  "Gauteng",
+                          "code":  "GP",
+                          "cities":  [
+                                         {
+                                             "name":  "Johannesburg",
+                                             "suburbs":  [
+                                                             "Alexandra",
+                                                             "Alro",
+                                                             "Auckland Park",
+                                                             "Balaclava",
+                                                             "Bedfordview",
+                                                             "Berario",
+                                                             "Berea",
+                                                             "Bez Valley",
+                                                             "Beverley",
+                                                             "Beyers Park",
+                                                             "Booysens",
+                                                             "Braamfontein",
+                                                             "Bramley",
+                                                             "Brixton",
+                                                             "Bryanston",
+                                                             "Buccleuch",
+                                                             "Burswood",
+                                                             "City Deep",
+                                                             "Claremont",
+                                                             "Cledle Park",
+                                                             "Cosmo City",
+                                                             "Crown",
+                                                             "Denver",
+                                                             "Diepkloof",
+                                                             "Douglasdale",
+                                                             "Doornfontein",
+                                                             "Dube",
+                                                             "Eastgate",
+                                                             "Emmarentia",
+                                                             "Evans Park",
+                                                             "Florida",
+                                                             "Foord",
+                                                             "Fourways",
+                                                             "Gesina",
+                                                             "Glenhazel",
+                                                             "Gleneagles",
+                                                             "Glenvista",
+                                                             "Greymont",
+                                                             "Harpurdene",
+                                                             "Highlands North",
+                                                             "Houghton",
+                                                             "Hyde Park",
+                                                             "Illovo",
+                                                             "Jeppestown",
+                                                             "Joesph Heights",
+                                                             "Kliptown",
+                                                             "Klippoortjie",
+                                                             "Kotze Street",
+                                                             "Kya Sands",
+                                                             "Lenasia",
+                                                             "Linden",
+                                                             "Linksfield",
+                                                             "Lombardy East",
+                                                             "Malvern",
+                                                             "Mamelodi",
+                                                             "Marshalltown",
+                                                             "Mayfair",
+                                                             "Meadowlands",
+                                                             "Melrose",
+                                                             "Melville",
+                                                             "Midrand",
+                                                             "Milpark",
+                                                             "Mondeor",
+                                                             "Moroka",
+                                                             "Newclare",
+                                                             "Newlands",
+                                                             "Northcliff",
+                                                             "Northgate",
+                                                             "North Riding",
+                                                             "Norwood",
+                                                             "Oakdene",
+                                                             "Orange Farm",
+                                                             "Orlando",
+                                                             "Ormonde",
+                                                             "Parkhurst",
+                                                             "Parktown",
+                                                             "Parkview",
+                                                             "Pimville",
+                                                             "Primrose",
+                                                             "Randburg",
+                                                             "Randpark Ridge",
+                                                             "Ravenswood",
+                                                             "Rewlatch",
+                                                             "Riverclub",
+                                                             "Riverlea",
+                                                             "Robindale",
+                                                             "Rockville",
+                                                             "Roodepoort",
+                                                             "Rosebank",
+                                                             "Rosettenville",
+                                                             "Ruimsig",
+                                                             "Sandhurst",
+                                                             "Sandton",
+                                                             "Saxonwold",
+                                                             "Selby",
+                                                             "Shapville",
+                                                             "Sipho Gate",
+                                                             "Sobantu",
+                                                             "Soweto Central",
+                                                             "State Mines",
+                                                             "Strijdom Park",
+                                                             "Sunward Park",
+                                                             "The Range",
+                                                             "Theunissen",
+                                                             "Turbffontein",
+                                                             "Vanderbijlpark",
+                                                             "Vereniging",
+                                                             "Vredenburg",
+                                                             "Waterkloof",
+                                                             "Wemmer Pan",
+                                                             "Weybridge",
+                                                             "Wilgeheuwel",
+                                                             "Windmill Park",
+                                                             "Wonderboom",
+                                                             "Zola"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Pretoria",
+                                             "suburbs":  [
+                                                             "Alderwood",
+                                                             "Almere",
+                                                             "Amorosa",
+                                                             "Andeon",
+                                                             "Arcadia",
+                                                             "Ashlea Gardens",
+                                                             "Baillie Park",
+                                                             "Bantry Bay",
+                                                             "Baviaanspoort",
+                                                             "Beatrix Street",
+                                                             "Bendor",
+                                                             "Beverley",
+                                                             "Booysen",
+                                                             "Borehole",
+                                                             "Bothasig",
+                                                             "Brendfield",
+                                                             "Buccleuch",
+                                                             "Capital Park",
+                                                             "Centurion",
+                                                             "Chantelle",
+                                                             "Clubview",
+                                                             "Colbyn",
+                                                             "Constantia Park",
+                                                             "Cottington",
+                                                             "Damfontein",
+                                                             "Deerpark",
+                                                             "De La Haye",
+                                                             "Doornpoort",
+                                                             "Dorandia",
+                                                             "Eclipse",
+                                                             "Eersterust",
+                                                             "Elarduspark",
+                                                             "Eldoraigne",
+                                                             "Elsie",
+                                                             "Equestria",
+                                                             "Faerie Glen",
+                                                             "Fanshawe",
+                                                             "Florida Glen",
+                                                             "Garsfontein",
+                                                             "Gauteng",
+                                                             "Glenhazel",
+                                                             "Glen Marais",
+                                                             "Groenkloof",
+                                                             "Hazeldean",
+                                                             "Hatfield",
+                                                             "Hermanstad",
+                                                             "Highveld",
+                                                             "Holzner",
+                                                             "Irene",
+                                                             "Kameeldrift",
+                                                             "Kameelfontein",
+                                                             "Kameesterkloof",
+                                                             "Kapokkop",
+                                                             "Killarney",
+                                                             "Kloofsig",
+                                                             "Kruinpark",
+                                                             "KwaMhlanga",
+                                                             "Laudium",
+                                                             "Layamont",
+                                                             "Lynnwood",
+                                                             "Lynnwood Glen",
+                                                             "Lynnwood Manor",
+                                                             "Magaliessig",
+                                                             "Magoba",
+                                                             "Mahube",
+                                                             "Mamelodi",
+                                                             "Marais Steyn",
+                                                             "Menlo Park",
+                                                             "Menlyn",
+                                                             "Montana",
+                                                             "Montana Park",
+                                                             "Moreleta Park",
+                                                             "Mooikloof",
+                                                             "Moot",
+                                                             "Mountain View",
+                                                             "Muckleneuk",
+                                                             "Myrtle Acres",
+                                                             "Nashua",
+                                                             "New Muckleneuk",
+                                                             "Nowville",
+                                                             "Olympus",
+                                                             "Onverwacht",
+                                                             "Oscar",
+                                                             "Parkmore",
+                                                             "Pretoria Central",
+                                                             "Pretoria North",
+                                                             "Queenswood",
+                                                             "Rietfontein",
+                                                             "Riviera",
+                                                             "Roodekoppies",
+                                                             "Rooihuiskraal",
+                                                             "Rosslyn",
+                                                             "Sage",
+                                                             "Salvokop",
+                                                             "Samcor Park",
+                                                             "San Ridge",
+                                                             "Sarel Baard Crescent",
+                                                             "Sasolburg",
+                                                             "Schurhagin",
+                                                             "Silver Lakes",
+                                                             "Silverton",
+                                                             "Sinoville",
+                                                             "Soutpan",
+                                                             "Sterpark",
+                                                             "Strubenvale",
+                                                             "Suiderkruis",
+                                                             "Sunnyside",
+                                                             "Sunset",
+                                                             "Swartkoppies",
+                                                             "Syferfontein",
+                                                             "Tecoma",
+                                                             "Temba",
+                                                             "The Grove",
+                                                             "Thembisa",
+                                                             "Theresa Park",
+                                                             "Totiusrand",
+                                                             "Tshwane Central",
+                                                             "Val de Grace",
+                                                             "Van der Hoff Park",
+                                                             "Verwoerdburg",
+                                                             "Villeria",
+                                                             "Villieria",
+                                                             "Wapadrand",
+                                                             "Waterkloof",
+                                                             "Waterkloof Heights",
+                                                             "Waterkloof Park",
+                                                             "Waterkloof Ridge",
+                                                             "Weavind Park",
+                                                             "Welgemoed",
+                                                             "Wierdapark",
+                                                             "Wierda Valley",
+                                                             "Wilgersig",
+                                                             "Willow Glen",
+                                                             "Willow Park Manor",
+                                                             "Wingate Park",
+                                                             "Wonderboomsuid",
+                                                             "Wonderpark Estate",
+                                                             "Worcester",
+                                                             "Yolande",
+                                                             "Zambesi Drive",
+                                                             "Zambezi",
+                                                             "Zandspruit",
+                                                             "Zwartkop",
+                                                             "Zwartkoppies"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Sandton",
+                                             "suburbs":  [
+                                                             "Bryanston East",
+                                                             "Fourways Gardens",
+                                                             "Hyde Park",
+                                                             "Illovo",
+                                                             "Kelvin",
+                                                             "London",
+                                                             "Morningside",
+                                                             "Northriding",
+                                                             "Riverclub",
+                                                             "Sandhurst",
+                                                             "Sandton Central",
+                                                             "Sun City"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Roodepoort",
+                                             "suburbs":  [
+                                                             "Allen\u0027s Nek",
+                                                             "Berario",
+                                                             "Constantia Kloof",
+                                                             "Delarey",
+                                                             "Durban Deep Florida",
+                                                             "Florida Hills",
+                                                             "Florida Park",
+                                                             "Hamberg",
+                                                             "Helderkruin",
+                                                             "Horison",
+                                                             "Kagiso Ext",
+                                                             "Kloofendal",
+                                                             "Little Falls",
+                                                             "Noordheuwel",
+                                                             "Northcliff Ext",
+                                                             "Princess",
+                                                             "Radiokoppies",
+                                                             "Ridgeway",
+                                                             "Roodekrans",
+                                                             "Roodepoort Central",
+                                                             "Ruimsig",
+                                                             "Ruimsig Country Estate",
+                                                             "Strubens Valley",
+                                                             "Weltevreden Park",
+                                                             "Wilropark"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Soweto",
+                                             "suburbs":  [
+                                                             "Bram Fischerville",
+                                                             "Chiawelo",
+                                                             "Diepkloof",
+                                                             "Dobsonville",
+                                                             "Dube",
+                                                             "Emdeni",
+                                                             "Eldorado Park",
+                                                             "Jabulani",
+                                                             "Klipspruit",
+                                                             "Kliptown",
+                                                             "Meadowlands",
+                                                             "Meadowlands East",
+                                                             "Meadowlands West",
+                                                             "Moroka",
+                                                             "Naledi",
+                                                             "Orlando East",
+                                                             "Orlando West",
+                                                             "Pimville",
+                                                             "Protea Glen",
+                                                             "Rockville",
+                                                             "Senaoane",
+                                                             "Tshabalala",
+                                                             "Vilakazi Street",
+                                                             "Zola"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Midrand",
+                                             "suburbs":  [
+                                                             "Crowthorne",
+                                                             "Ebony Park",
+                                                             "Halfway House",
+                                                             "Halfway Gardens",
+                                                             "Ivantraw",
+                                                             "Jacaranda Country Estate",
+                                                             "Kyalami",
+                                                             "Midrand Central",
+                                                             "Midstream",
+                                                             "Rabie Ridge",
+                                                             "Sharpville",
+                                                             "Sunnyrock",
+                                                             "Vorxburg"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Centurion",
+                                             "suburbs":  [
+                                                             "Athol",
+                                                             "Bathurst",
+                                                             "Blaauwpan",
+                                                             "Clubview",
+                                                             "Copperleaf",
+                                                             "Doornkloof",
+                                                             "Doringkloof",
+                                                             "Eldoraigne",
+                                                             "Highveld",
+                                                             "Irene",
+                                                             "Irene Extension",
+                                                             "Jacaranda",
+                                                             "Kleurspoort",
+                                                             "Lyttelton",
+                                                             "Monumentpark",
+                                                             "Ostlikloof",
+                                                             "Olievenhoutbosch",
+                                                             "Pheasant",
+                                                             "Rietfontein",
+                                                             "Rooihuiskraal",
+                                                             "Rooihuiskraal Noord",
+                                                             "Samrand",
+                                                             "Strubenvale",
+                                                             "Thatchfield",
+                                                             "Valhalla",
+                                                             "Verwoerdburg",
+                                                             "Wierdapark"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Krugersdorp",
+                                             "suburbs":  [
+                                                             "Bantubonke",
+                                                             "Chamdor",
+                                                             "Corlett",
+                                                             "Davidsonville",
+                                                             "Delpark",
+                                                             "Greensburg",
+                                                             "Kagiso",
+                                                             "Kenmare",
+                                                             "Krugersdorp Central",
+                                                             "Krugersdorp North",
+                                                             "Lewishan",
+                                                             "Lourenspark",
+                                                             "Magnesfield",
+                                                             "Munsieville",
+                                                             "Noudity",
+                                                             "Pagodas",
+                                                             "Rayton",
+                                                             "Sibanye",
+                                                             "Simmerpan",
+                                                             "Steynsdorp",
+                                                             "Tudor Shaft"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Vereeniging",
+                                             "suburbs":  [
+                                                             "Bedworth Park",
+                                                             "Duncanville",
+                                                             "Flora Park",
+                                                             "Homer",
+                                                             "Leeuwkuil",
+                                                             "Moshebi",
+                                                             "Newton",
+                                                             "Roodetuis",
+                                                             "Sharpeville",
+                                                             "Sonland Park",
+                                                             "Steelpark",
+                                                             "Three Rivers",
+                                                             "Vereeniging Central",
+                                                             "Walmer",
+                                                             "Zaarfontein"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Vanderbijlpark",
+                                             "suburbs":  [
+                                                             "Bedworth Park",
+                                                             "Copperleaf",
+                                                             "Dagenraad",
+                                                             "Dunblane",
+                                                             "Falcon Ridge",
+                                                             "Isago",
+                                                             "Leboeng",
+                                                             "Mosehle",
+                                                             "NALEDI",
+                                                             "Overdale",
+                                                             "Peacehaven",
+                                                             "Riverwalk",
+                                                             "Savanna City",
+                                                             "Sonneveld",
+                                                             "Theo Marais",
+                                                             "Vanderbijlpark Central",
+                                                             "Vanderwest"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Benoni",
+                                             "suburbs":  [
+                                                             "Albertsville",
+                                                             "Benoni AH",
+                                                             "Benoni Central",
+                                                             "Benore",
+                                                             "Brindhaven",
+                                                             "Bunny Park",
+                                                             "Clover Field",
+                                                             "Daveyton",
+                                                             "Edenburg",
+                                                             "Elandsfontein",
+                                                             "Ethekwini",
+                                                             "Farrarmere",
+                                                             "Fenn",
+                                                             "Fledermaus",
+                                                             "Glen Els",
+                                                             "Hogarth",
+                                                             "Inanda",
+                                                             "Kleinfontein",
+                                                             "Lakeview",
+                                                             "Lakeside Mall",
+                                                             "Mahube Valley",
+                                                             "Mayfield",
+                                                             "Morehill",
+                                                             "Northmead",
+                                                             "Putfontein",
+                                                             "Rynfield",
+                                                             "Tedstoneville",
+                                                             "Van Riebeeck Park",
+                                                             "Wattville"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Boksburg",
+                                             "suburbs":  [
+                                                             "Atlas Ville",
+                                                             "Beyers Park",
+                                                             "Boksburg Central",
+                                                             "Boksburg East",
+                                                             "Boksburg North",
+                                                             "Boksburg West",
+                                                             "Botany",
+                                                             "Corlett",
+                                                             "Dunswart",
+                                                             "Eastfield",
+                                                             "Empire Park",
+                                                             "Firth Park",
+                                                             "Foster Park",
+                                                             "Forest Park",
+                                                             "Gauteng",
+                                                             "Greenpark",
+                                                             "Impala Park",
+                                                             "Jet Park",
+                                                             "Kingsway",
+                                                             "Lakefield",
+                                                             "Lakeside",
+                                                             "Lochmore",
+                                                             "Michele Park",
+                                                             "Northcliff",
+                                                             "Parkdene",
+                                                             "Parkrand",
+                                                             "Pinkertons",
+                                                             "Poplar",
+                                                             "Rayton",
+                                                             "Reiger Park",
+                                                             "Shearsby",
+                                                             "Sunward Park",
+                                                             "Sunrise Park",
+                                                             "Turnhout",
+                                                             "Wiatersfontein",
+                                                             "Windsor"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Alberton",
+                                             "suburbs":  [
+                                                             "Alberton Central",
+                                                             "Alberton North",
+                                                             "Brackenhurst",
+                                                             "Bracken Hill",
+                                                             "Brackenfell",
+                                                             "Brakpan North",
+                                                             "Cherrywood",
+                                                             "Deerpark",
+                                                             "Eden Park",
+                                                             "Floral Park",
+                                                             "Gauteng",
+                                                             "Glen Alba",
+                                                             "Glen Esk",
+                                                             "Glen Rand",
+                                                             "Glen Vista",
+                                                             "Glenrich",
+                                                             "Hewlitt Park",
+                                                             "Mayberry Park",
+                                                             "Meyerton",
+                                                             "Meyersdal",
+                                                             "Mount Richmond",
+                                                             "New Market",
+                                                             "Newmarket Park",
+                                                             "Partners",
+                                                             "Racetrack",
+                                                             "Rondevallei",
+                                                             "Sonavant",
+                                                             "South Crest",
+                                                             "Tennis Park",
+                                                             "Verwoerdburg",
+                                                             "Verwoerdpark",
+                                                             "Wanneroo"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Kempton Park",
+                                             "suburbs":  [
+                                                             "Allandale",
+                                                             "Antlover",
+                                                             "Apex",
+                                                             "Bantry Bay",
+                                                             "Birch Acres",
+                                                             "Birchleigh",
+                                                             "Birchleigh North",
+                                                             "Bonaero Park",
+                                                             "Bonaero Park Ext",
+                                                             "Breedt Nel",
+                                                             "Cambridge",
+                                                             "Chloe",
+                                                             "Common Reed",
+                                                             "Crestway",
+                                                             "DayAng",
+                                                             "Edleen",
+                                                             "Elenore",
+                                                             "Esterlea",
+                                                             "Excel Park",
+                                                             "Farrarmere",
+                                                             "Florauna",
+                                                             "Glen Marais",
+                                                             "Gramadoelas",
+                                                             "Harrington",
+                                                             "Hertia",
+                                                             "Klippoortjie",
+                                                             "Mallard",
+                                                             "Norkem Park",
+                                                             "Norvalspont",
+                                                             "Oakdene",
+                                                             "Oakfields",
+                                                             "Pioniersrus",
+                                                             "Pomona",
+                                                             "Ravenswood",
+                                                             "Rhodesfield",
+                                                             "Roodekop",
+                                                             "Ruimsig",
+                                                             "Silton",
+                                                             "Stewards",
+                                                             "Tegela",
+                                                             "Threadneedle",
+                                                             "Topas",
+                                                             "Turffontein",
+                                                             "Umfaan",
+                                                             "Van Riebeeck Park",
+                                                             "Villa Lita"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Germiston",
+                                             "suburbs":  [
+                                                             "Barbicon Park",
+                                                             "Booysens",
+                                                             "Castle Park",
+                                                             "Cedar",
+                                                             "Denver",
+                                                             "Dunswart",
+                                                             "Elsberg",
+                                                             "Elandsfontein",
+                                                             "Esmam",
+                                                             "Farrarmere",
+                                                             "Germiston Central",
+                                                             "Germiston South",
+                                                             "Harmonia",
+                                                             "Highfield",
+                                                             "Klerksoord",
+                                                             "Lake",
+                                                             "Leondale",
+                                                             "Liliendale",
+                                                             "Marlands",
+                                                             "Meyersdal",
+                                                             "Northcliff",
+                                                             "Parkhill Gardens",
+                                                             "Primrose",
+                                                             "Primrose Hill",
+                                                             "Riverside",
+                                                             "Sans Souci",
+                                                             "Sharpeville",
+                                                             "Sunnyridge",
+                                                             "Tedstoneville"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Springs",
+                                             "suburbs":  [
+                                                             "Anville",
+                                                             "Boksburg",
+                                                             "Breyten",
+                                                             "Couvat",
+                                                             "Assegai",
+                                                             "Boschdaltis",
+                                                             "Casseldale",
+                                                             "Cavanagh",
+                                                             "Chase Valley",
+                                                             "Claremont",
+                                                             "Cloverfield",
+                                                             "Dyne",
+                                                             "Farrarmere",
+                                                             "Fortuna",
+                                                             "Geduld",
+                                                             "Goedeburg",
+                                                             "Hercules",
+                                                             "Jan Smuts",
+                                                             "KwaThema",
+                                                             "Laersdrif",
+                                                             "Lera",
+                                                             "Mankom",
+                                                             "New Era",
+                                                             "Nigel",
+                                                             "Panorama",
+                                                             "Parkhaven",
+                                                             "Planterra",
+                                                             "Pollak Park",
+                                                             "Rembrandt Park",
+                                                             "Riebeeck",
+                                                             "Rodewijk",
+                                                             "Rodelu",
+                                                             "Rooikraal",
+                                                             "Ruimsig",
+                                                             "Sarel",
+                                                             "Selbourne",
+                                                             "Smit",
+                                                             "Spalding",
+                                                             "Springs Central",
+                                                             "Strassburg",
+                                                             "Vera",
+                                                             "Versailles",
+                                                             "Villa Lita",
+                                                             "Visage",
+                                                             "Vlakfontein",
+                                                             "Watershed",
+                                                             "Weirda",
+                                                             "Welgedacht",
+                                                             "Westonaria"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Randfontein",
+                                             "suburbs":  [
+                                                             "Barbicon",
+                                                             "Botshelo",
+                                                             "Boiketlong",
+                                                             "Booysens",
+                                                             "Brakpan",
+                                                             "Carletonville",
+                                                             "Dennilton",
+                                                             "Doornkop",
+                                                             "Eersterust",
+                                                             "Fleurdal",
+                                                             "Florida",
+                                                             "Gallopan",
+                                                             "Gauteng",
+                                                             "Geldenhuis",
+                                                             "Gold Reef City",
+                                                             "Greenhills",
+                                                             "Homestead",
+                                                             "Khutsong",
+                                                             "Kleinvlei",
+                                                             "Lindeque",
+                                                             "Loumar",
+                                                             "Lucky Star",
+                                                             "Mohlakeng",
+                                                             "Mphareng",
+                                                             "Newclare",
+                                                             "Palm Springs",
+                                                             "Panorama",
+                                                             "Pennville",
+                                                             "Poortjie",
+                                                             "Portview",
+                                                             "Protea Park",
+                                                             "Randfontein Central",
+                                                             "Randvallei",
+                                                             "Rietvallei",
+                                                             "Rockview",
+                                                             "Rooraine",
+                                                             "Ruimsig",
+                                                             "Silver Fos",
+                                                             "Stefanutti",
+                                                             "Toekomsrus",
+                                                             "Umfaan",
+                                                             "Vlakplaats",
+                                                             "Westdene"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Carletonville",
+                                             "suburbs":  [
+                                                             "Carletonville Central",
+                                                             "Khutsong",
+                                                             "Mohlakeng",
+                                                             "Oberholzer"
+                                                         ]
+                                         }
+                                     ]
+                      },
+                      {
+                          "name":  "KwaZulu-Natal",
+                          "code":  "KZN",
+                          "cities":  [
+                                         {
+                                             "name":  "Durban",
+                                             "suburbs":  [
+                                                             "Amanzimtoti",
+                                                             "Ashley",
+                                                             "Berea",
+                                                             "Berea West",
+                                                             "Blue Lagoon",
+                                                             "Britannia",
+                                                             "Buffalo Flats",
+                                                             "Cator Manor",
+                                                             "Chatsworth",
+                                                             "Clermont",
+                                                             "Cliff Hills",
+                                                             "Darnall",
+                                                             "Doonside",
+                                                             "Dube Village",
+                                                             "Durban Central",
+                                                             "Durban North",
+                                                             "Eshowe",
+                                                             "Ethekwini",
+                                                             "Felixton",
+                                                             "Forest Hills",
+                                                             "Galloway",
+                                                             "Glenashley",
+                                                             "Glenwood",
+                                                             "Greenwood Park",
+                                                             "Hillcrest",
+                                                             "Hillary",
+                                                             "Illovo",
+                                                             "Illovo Beach",
+                                                             "Inanda",
+                                                             "Isipingo",
+                                                             "Kingsburg",
+                                                             "Kloof",
+                                                             "Kwadukuza",
+                                                             "KwaMashu",
+                                                             "La Mercy",
+                                                             "Lamontville",
+                                                             "Lilongwe",
+                                                             "Loraine",
+                                                             "Madhuban",
+                                                             "Mageni",
+                                                             "Malvern",
+                                                             "Mandinga",
+                                                             "Mansfield",
+                                                             "Marianhill",
+                                                             "Marlborough Park",
+                                                             "Merebank",
+                                                             "Merewent",
+                                                             "Montclair",
+                                                             "Morningside",
+                                                             "Mountbatten",
+                                                             "Mount Vernon",
+                                                             "New Germany",
+                                                             "Newlands East",
+                                                             "Newlands West",
+                                                             "North Beach",
+                                                             "Northdene",
+                                                             "Nottingham Road",
+                                                             "Ntuzuma",
+                                                             "Ocean View",
+                                                             "Overport",
+                                                             "Phoenix",
+                                                             "Pinelands",
+                                                             "Pinetown",
+                                                             "Point",
+                                                             "Poolan",
+                                                             "Postal",
+                                                             "Reservoir Hills",
+                                                             "Riverdene",
+                                                             "Riverhorse Valley",
+                                                             "Savanna Park",
+                                                             "Sea View",
+                                                             "Sedgefield",
+                                                             "Sezela",
+                                                             "Shaka",
+                                                             "Sherwood",
+                                                             "Silverton",
+                                                             "Stanger",
+                                                             "Stellawood",
+                                                             "Stonebridge",
+                                                             "Sydenham",
+                                                             "Tongaat",
+                                                             "Uhlanga West",
+                                                             "Umbilo",
+                                                             "Umbogintwini",
+                                                             "Umlazi",
+                                                             "Umhlanga",
+                                                             "Umhlanga Rocks",
+                                                             "Umshanga",
+                                                             "Umkomaas",
+                                                             "Umpumulo",
+                                                             "Umvoti",
+                                                             "Vryheid",
+                                                             "Westridge",
+                                                             "Westville",
+                                                             "Westville North",
+                                                             "Westwood",
+                                                             "Winklespruit",
+                                                             "Woodlands",
+                                                             "Woodview",
+                                                             "Yellowwood Park"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Pietermaritzburg",
+                                             "suburbs":  [
+                                                             "Allandale",
+                                                             "Ambleton",
+                                                             "Ashburton",
+                                                             "Bellevue",
+                                                             "Beverly Hills",
+                                                             "Bisley",
+                                                             "Blackburn",
+                                                             "Boom",
+                                                             "Botha\u0027s Hill",
+                                                             "Caltry",
+                                                             "Chase Valley",
+                                                             "Clarendon",
+                                                             "Copesville",
+                                                             "Downs",
+                                                             "Eastwood",
+                                                             "Fairleigh",
+                                                             "Franklin",
+                                                             "Gardenia Park",
+                                                             "Glencoe",
+                                                             "Glenwood",
+                                                             "Hayfields",
+                                                             "Henley on Klip",
+                                                             "Henley Drive",
+                                                             "Henwood",
+                                                             "Highbury",
+                                                             "Howick",
+                                                             "Hyde Park",
+                                                             "Imbali",
+                                                             "Kloof",
+                                                             "Lynnfield Park",
+                                                             "Mason\u0027s Mill",
+                                                             "Mayville",
+                                                             "Merivale",
+                                                             "Montrose",
+                                                             "Mountain Rise",
+                                                             "Northdale",
+                                                             "Pelham",
+                                                             "Pietermaritzburg Central",
+                                                             "Prestbury",
+                                                             "Rowan",
+                                                             "Scottsville",
+                                                             "Seatonville",
+                                                             "Shiyane",
+                                                             "Sobantu",
+                                                             "Somerset East",
+                                                             "Somerset Park",
+                                                             "Springfield",
+                                                             "St Helena",
+                                                             "Sweetwaters",
+                                                             "The Heights",
+                                                             "Thornville",
+                                                             "Town Bush Valley",
+                                                             "Twiga",
+                                                             "Umgeni",
+                                                             "Umkomaas",
+                                                             "Wembley",
+                                                             "Winder",
+                                                             "Woodside",
+                                                             "Wyebank"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Newcastle",
+                                             "suburbs":  [
+                                                             "Amajuba Park",
+                                                             "Charlestown",
+                                                             "KwaMathukuza",
+                                                             "Madadeni",
+                                                             "Newcastle Central",
+                                                             "Osizweni",
+                                                             "Sthandwa",
+                                                             "Top Town"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Richards Bay",
+                                             "suburbs":  [
+                                                             "Arboretum",
+                                                             "Birdswood",
+                                                             "Empangeni",
+                                                             "Manzimtoti",
+                                                             "Meer-en-Sea",
+                                                             "Naval Hill",
+                                                             "Pebble Brook",
+                                                             "Rooihuiskraal",
+                                                             "Richards Bay Central",
+                                                             "Tuzi Gazi",
+                                                             "Veldenvlei"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Empangeni",
+                                             "suburbs":  [
+                                                             "Brackenham",
+                                                             "Empangeni Central",
+                                                             "Enseleni",
+                                                             "Ntambanana",
+                                                             "Nseleni"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Ladysmith",
+                                             "suburbs":  [
+                                                             "Colenso",
+                                                             "Drakensberg",
+                                                             "Estcourt",
+                                                             "Ladysmith Central",
+                                                             "Ntabasuka",
+                                                             "Van Renen"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Estcourt",
+                                             "suburbs":  [
+                                                             "Estcourt Central",
+                                                             "Fort Nottingham",
+                                                             "Weenen"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Howick",
+                                             "suburbs":  [
+                                                             "Amber Valley",
+                                                             "Goodwood",
+                                                             "Howick Central",
+                                                             "Howick Falls",
+                                                             "Merrivale",
+                                                             "Shire",
+                                                             "Tweedie"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Ballito",
+                                             "suburbs":  [
+                                                             "Ballito Central",
+                                                             "Shaka\u0027s Rock",
+                                                             "Sibaya",
+                                                             "Tinley Manor",
+                                                             "Umhlali"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Umhlanga",
+                                             "suburbs":  [
+                                                             "La Lucia",
+                                                             "La Lucia Ridge",
+                                                             "Mtunzini",
+                                                             "Umhlanga Central",
+                                                             "Umhlanga Rocks",
+                                                             "Umhlanga Sands"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Port Edward",
+                                             "suburbs":  [
+                                                             "Banners Rest",
+                                                             "Island Beach",
+                                                             "Port Edward Central",
+                                                             "Ramsgate",
+                                                             "Southbroom"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Margate",
+                                             "suburbs":  [
+                                                             "Margate Central",
+                                                             "Margate North Beach",
+                                                             "Margate South Beach",
+                                                             "Ramsgate",
+                                                             "Seaslopes"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Scottburgh",
+                                             "suburbs":  [
+                                                             "Clansthal",
+                                                             "Scottburgh Central",
+                                                             "Scottburgh North",
+                                                             "Scottburgh South"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Kingsburgh",
+                                             "suburbs":  [
+                                                             "Amanzimtoti",
+                                                             "Cheriton",
+                                                             "Illovo Beach",
+                                                             "Karridene",
+                                                             "Warner Beach",
+                                                             "Widenham"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "KwaDukuza (Stanger)",
+                                             "suburbs":  [
+                                                             "Groutville",
+                                                             "KwaDukuza Central",
+                                                             "Missionlands"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Greytown",
+                                             "suburbs":  [
+                                                             "Greytown Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Vryheid",
+                                             "suburbs":  [
+                                                             "Hlobane",
+                                                             "KwaZwide",
+                                                             "Vryheid Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Ulundi",
+                                             "suburbs":  [
+
+                                                         ]
+                                         }
+                                     ]
+                      },
+                      {
+                          "name":  "Limpopo",
+                          "code":  "LP",
+                          "cities":  [
+                                         {
+                                             "name":  "Polokwane",
+                                             "suburbs":  [
+                                                             "Bendor",
+                                                             "Bendor Park",
+                                                             "Chuver valley",
+                                                             "Dakota",
+                                                             "Flora Park",
+                                                             "Ivy Park",
+                                                             "Lafayette",
+                                                             "Limpopo",
+                                                             "Mokopane",
+                                                             "Monavoni",
+                                                             "Pennyville",
+                                                             "Polokwane Central",
+                                                             "Protea Park",
+                                                             "Riverview",
+                                                             "Seshego",
+                                                             "Soweto",
+                                                             "Terenure",
+                                                             "Westenburg"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Tzaneen",
+                                             "suburbs":  [
+                                                             "Danie Joubert",
+                                                             "Farmlands",
+                                                             "Haenertsburg",
+                                                             "Lekgwa",
+                                                             "Letaba",
+                                                             "Lufuno",
+                                                             "Modjadjiskloof",
+                                                             "Mooketsi",
+                                                             "Nkowankowa",
+                                                             "Phalaborwa",
+                                                             "Piet Potgieter",
+                                                             "Sangoni",
+                                                             "Tzaneen Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Mokopane",
+                                             "suburbs":  [
+                                                             "Mokopane Central",
+                                                             "Mokopane Ext",
+                                                             "Perskebult",
+                                                             "Steiltes"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Musina",
+                                             "suburbs":  [
+                                                             "Bende Mutale",
+                                                             "Madimbo",
+                                                             "Makhado",
+                                                             "Musina Central",
+                                                             "Tshituni"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Thohoyandou",
+                                             "suburbs":  [
+                                                             "Duthuni",
+                                                             "Ha-Mavhood",
+                                                             "Ha-Ramavhoya",
+                                                             "Malamulele",
+                                                             "Sibasa",
+                                                             "Tzaneen",
+                                                             "Vhembe"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Giyani",
+                                             "suburbs":  [
+                                                             "Bungeni",
+                                                             "Campbell",
+                                                             "Giyani Central",
+                                                             "Khandizwe",
+                                                             "Lulekani",
+                                                             "Mavombe",
+                                                             "Nkomati",
+                                                             "Ribane"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Burgersfort",
+                                             "suburbs":  [
+                                                             "Burgersfort Central",
+                                                             "Ga-Duiker",
+                                                             "Konaneng",
+                                                             "Legkraal",
+                                                             "Malipega",
+                                                             "Maphokwane",
+                                                             "Mphahlele",
+                                                             "Rooikraal"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Modimolle",
+                                             "suburbs":  [
+                                                             "Modimolle Central",
+                                                             "Phantura",
+                                                             "Sutter"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Bela-Bela",
+                                             "suburbs":  [
+                                                             "Bela-Bela Central",
+                                                             "Rooiberg",
+                                                             "SÃ¦tersdal"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Lephalale",
+                                             "suburbs":  [
+                                                             "Balgowan",
+                                                             "Ga-Seleka",
+                                                             "Lephalale Central",
+                                                             "Marapong",
+                                                             "Onverwacht"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Phalaborwa",
+                                             "suburbs":  [
+                                                             "Ba-Phalaborwa",
+                                                             "Lulekani",
+                                                             "Majeje",
+                                                             "Mahale",
+                                                             "Masemola",
+                                                             "Namakgale",
+                                                             "Phalaborwa Central",
+                                                             "Selati"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Makhado (Louis Trichardt)",
+                                             "suburbs":  [
+                                                             "Bandelierkop",
+                                                             "Ben Lavin",
+                                                             "Dzanani",
+                                                             "Makhado Central",
+                                                             "Topaz"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Hoedspruit",
+                                             "suburbs":  [
+                                                             "Alldays",
+                                                             "Drakensig",
+                                                             "Hoedspruit Central",
+                                                             "Kampersrus",
+                                                             "Raptor\u0027s View",
+                                                             "White River"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Dendron",
+                                             "suburbs":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Seshego",
+                                             "suburbs":  [
+
+                                                         ]
+                                         }
+                                     ]
+                      },
+                      {
+                          "name":  "Mpumalanga",
+                          "code":  "MP",
+                          "cities":  [
+                                         {
+                                             "name":  "Mbombela (Nelspruit)",
+                                             "suburbs":  [
+                                                             "Belmont",
+                                                             "Daantjie",
+                                                             "Eldorado",
+                                                             "Emnotweni",
+                                                             "Fernway",
+                                                             "Haven",
+                                                             "Ilanga",
+                                                             "Kamagugu",
+                                                             "Karino",
+                                                             "Kaapsehoop",
+                                                             "KwaGuqa",
+                                                             "Lekazi",
+                                                             "Mataffin",
+                                                             "Mbombela Central",
+                                                             "Meadowbrook",
+                                                             "Mooikloof",
+                                                             "Nelspruit Ext",
+                                                             "Pienaar",
+                                                             "Rietfontein",
+                                                             "Riverside",
+                                                             "Rocky Drift",
+                                                             "Sabie",
+                                                             "Schagen",
+                                                             "Sonheuwel",
+                                                             "Steiltes",
+                                                             "Thuthukani",
+                                                             "Tievlei",
+                                                             "Valley View",
+                                                             "Vergelegen",
+                                                             "West Acres",
+                                                             "White River",
+                                                             "Woodhill"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "eMalahleni (Witbank)",
+                                             "suburbs":  [
+                                                             "Aquapark",
+                                                             "Ben Fleur",
+                                                             "Botleng",
+                                                             "Delmas",
+                                                             "Doornpoort",
+                                                             "Flora Park",
+                                                             "Highlands",
+                                                             "Jasmine",
+                                                             "Klarinet",
+                                                             "Kriel",
+                                                             "KwaGuqa",
+                                                             "Lynallee",
+                                                             "Mhluzi",
+                                                             "Navinto",
+                                                             "Nkangala",
+                                                             "Ogies",
+                                                             "Pine Ridge",
+                                                             "President",
+                                                             "Reyno Ridge",
+                                                             "Rooikraal",
+                                                             "Sasol",
+                                                             "Sizanani",
+                                                             "Steenkool",
+                                                             "Tafelkop",
+                                                             "Topaas",
+                                                             "Witbank Central",
+                                                             "Witbank Ext"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Secunda",
+                                             "suburbs":  [
+                                                             "Baillie Park",
+                                                             "Blach",
+                                                             "Charity",
+                                                             "Chrissiesmeer",
+                                                             "Devon",
+                                                             "Eendrag",
+                                                             "Ermelo",
+                                                             "Evander",
+                                                             "Flamboyant",
+                                                             "Greylingstad",
+                                                             "Highveld",
+                                                             "Leslie",
+                                                             "Marlindale",
+                                                             "Secunda Central",
+                                                             "Secunda Ext",
+                                                             "Silkaatsnek",
+                                                             "Standerton",
+                                                             "Trichardt",
+                                                             "Villiers"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Ermelo",
+                                             "suburbs":  [
+                                                             "Amersfoort",
+                                                             "Bethal",
+                                                             "Chrissiesmeer",
+                                                             "Ermelo Central",
+                                                             "Ermelo Ext",
+                                                             "KwaZanele",
+                                                             "Lottondale",
+                                                             "Wesselton"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Standerton",
+                                             "suburbs":  [
+                                                             "Hoedspruit",
+                                                             "Kriel",
+                                                             "Perdeby",
+                                                             "Platteland",
+                                                             "Sakhile",
+                                                             "Standerton Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Bethal",
+                                             "suburbs":  [
+                                                             "Bethal Central",
+                                                             "Blesbokspruit",
+                                                             "Eendrag",
+                                                             "Emzinoni"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Middelburg",
+                                             "suburbs":  [
+                                                             "Aerorand",
+                                                             "Cowley",
+                                                             "Denneboom",
+                                                             "Eastdene",
+                                                             "Hendrina",
+                                                             "Kwaza",
+                                                             "Mhluzi",
+                                                             "Middelburg Central",
+                                                             "Middelburg Ext",
+                                                             "Mineral",
+                                                             "Naledi",
+                                                             "Panorama",
+                                                             "Rietfontein",
+                                                             "Sunge",
+                                                             "Tafelkop",
+                                                             "Tollie",
+                                                             "Tweefontein",
+                                                             "Van Dyks Pages",
+                                                             "Verwoerdburg"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Barberton",
+                                             "suburbs":  [
+                                                             "Barberton Central",
+                                                             "Emjindini",
+                                                             "Fairview",
+                                                             "Fernlea",
+                                                             "Komati",
+                                                             "Komati Poort",
+                                                             "Lily",
+                                                             "Lochiel",
+                                                             "Lokothi",
+                                                             "Mooiplaats",
+                                                             "Mshadza",
+                                                             "Riverside",
+                                                             "Sappi",
+                                                             "Siegfried",
+                                                             "Svalbard",
+                                                             "Umjindi"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "White River",
+                                             "suburbs":  [
+                                                             "Badfontein",
+                                                             "Barberton",
+                                                             "Belfast",
+                                                             "Bosbok Rand",
+                                                             "Brondal",
+                                                             "Bushbuckridge",
+                                                             "Dullstroom",
+                                                             "Emnotweni",
+                                                             "Greylingstad",
+                                                             "Hazyview",
+                                                             "Kamatipoort",
+                                                             "Kruger National",
+                                                             "Krugerpark",
+                                                             "Lugagy",
+                                                             "Lydenburg",
+                                                             "Machadodorp",
+                                                             "Mbombela",
+                                                             "Nelspruit",
+                                                             "Numbi Gate",
+                                                             "Ohrigstad",
+                                                             "Pilgrim\u0027s Rest",
+                                                             "Rainbow",
+                                                             "Sabie Plank",
+                                                             "The Rest",
+                                                             "Timbavati",
+                                                             "Thomson",
+                                                             "Umjindi",
+                                                             "Vlakfontein",
+                                                             "Waterval-Boven",
+                                                             "Waterval-Onder",
+                                                             "White River Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Hazyview",
+                                             "suburbs":  [
+                                                             "Hazyview Central",
+                                                             "Kamhlushwa",
+                                                             "Kirkwood",
+                                                             "Komati",
+                                                             "Kruger",
+                                                             "Lilydale"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Bushbuckridge",
+                                             "suburbs":  [
+                                                             "Acornhoek",
+                                                             "Clinton",
+                                                             "Cullen",
+                                                             "Dwarsloop",
+                                                             "Hlalakahle",
+                                                             "Joppem",
+                                                             "Kamhlushwa",
+                                                             "Kildare",
+                                                             "Kleurfontein",
+                                                             "Kruger",
+                                                             "Lillydale",
+                                                             "Mabopane",
+                                                             "Mamelodi",
+                                                             "Marite",
+                                                             "Mathombeni",
+                                                             "Newington",
+                                                             "Orinoco",
+                                                             "Riverside",
+                                                             "Rolle",
+                                                             "Rutherford",
+                                                             "Sappi",
+                                                             "Seychelles",
+                                                             "Silverton",
+                                                             "Thulamahashe",
+                                                             "Timbavati",
+                                                             "Tshokwane",
+                                                             "Xanthia"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Komatipoort",
+                                             "suburbs":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Hoedspruit",
+                                             "suburbs":  [
+                                                             "Alldays",
+                                                             "Drakensig",
+                                                             "Hoedspruit Central",
+                                                             "Kampersrus"
+                                                         ]
+                                         }
+                                     ]
+                      },
+                      {
+                          "name":  "North West",
+                          "code":  "NW",
+                          "cities":  [
+                                         {
+                                             "name":  "Mahikeng",
+                                             "suburbs":  [
+                                                             "Disaneng",
+                                                             "Gonyonyane",
+                                                             "Ikageng",
+                                                             "Lomanyaneng",
+                                                             "Mahikeng Central",
+                                                             "Mmabatho",
+                                                             "Modderrand"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Rustenburg",
+                                             "suburbs":  [
+                                                             "Boitekong",
+                                                             "Cashan",
+                                                             "Geelhoutpark",
+                                                             "Horseshoe",
+                                                             "Kashane",
+                                                             "Lethabong",
+                                                             "Mabule",
+                                                             "Madibogo",
+                                                             "Magalies",
+                                                             "Mahube",
+                                                             "Marikana",
+                                                             "Modderspruit",
+                                                             "Monate",
+                                                             "Olympia",
+                                                             "Paardekraal",
+                                                             "Photsaneng",
+                                                             "Rustenburg Central",
+                                                             "Rustenburg North",
+                                                             "Rustenburg West",
+                                                             "Seraleng",
+                                                             "Tlhabane",
+                                                             "Tlhabane West",
+                                                             "Waterkloof"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Klerksdorp",
+                                             "suburbs":  [
+                                                             "Alabama",
+                                                             "Baillie Park",
+                                                             "Hartbeesfontain",
+                                                             "Jouberton",
+                                                             "Kanter",
+                                                             "Klerksdorp Central",
+                                                             "Klerksdorp Ext",
+                                                             "Matlosana",
+                                                             "Orkney",
+                                                             "Pudimoe"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Potchefstroom",
+                                             "suburbs":  [
+                                                             "Baillie Park",
+                                                             "Beyers Park",
+                                                             "Die Bult",
+                                                             "Ghimpark",
+                                                             "Grootlaa",
+                                                             "Hector",
+                                                             "Igolide",
+                                                             "Kwagga",
+                                                             "Lindeque",
+                                                             "Lubner",
+                                                             "Mooilin",
+                                                             "Mooiriver",
+                                                             "Oender",
+                                                             "Potchefstroom Central",
+                                                             "Potchefstroom Ext",
+                                                             "Riverview",
+                                                             "Theuns Louw",
+                                                             "Tlokwe",
+                                                             "Van der Merwe",
+                                                             "Van Riebeeck",
+                                                             "Wolmaranstad"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Brits",
+                                             "suburbs":  [
+                                                             "Brits Central",
+                                                             "Damonsville",
+                                                             "Hartbeespoort",
+                                                             "Kya",
+                                                             "Madelief",
+                                                             "Oukas",
+                                                             "Pering",
+                                                             "Ratho",
+                                                             "Rooikraal",
+                                                             "Sakhile"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Vryburg",
+                                             "suburbs":  [
+                                                             "Huhudi",
+                                                             "Vryburg Central",
+                                                             "Vrylfe"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Zeerust",
+                                             "suburbs":  [
+                                                             "Beyers",
+                                                             "Zeerust Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Hartbeespoort",
+                                             "suburbs":  [
+                                                             "Hartbeespoort Central",
+                                                             "Ifafi",
+                                                             "Melodie",
+                                                             "Pecanwood",
+                                                             "Sante Fe",
+                                                             "Silkaatsnek",
+                                                             "The Coves",
+                                                             "Worst"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Lichtenburg",
+                                             "suburbs":  [
+                                                             "Coligny",
+                                                             "Lichtenburg Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Mogwase",
+                                             "suburbs":  [
+                                                             "Madidi",
+                                                             "Mogwase Central",
+                                                             "Mogwase Ext"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Christiana",
+                                             "suburbs":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Wolmaranstad",
+                                             "suburbs":  [
+
+                                                         ]
+                                         }
+                                     ]
+                      },
+                      {
+                          "name":  "Northern Cape",
+                          "code":  "NC",
+                          "cities":  [
+                                         {
+                                             "name":  "Kimberley",
+                                             "suburbs":  [
+                                                             "Beaconsfield",
+                                                             "Bishopster",
+                                                             "Bultfontein",
+                                                             "Cape Galleon",
+                                                             "Coston",
+                                                             "Diamond",
+                                                             "Flamingo",
+                                                             "Greenlands",
+                                                             "Hadison Park",
+                                                             "Homevale",
+                                                             "KwaTswa",
+                                                             "Lerato Park",
+                                                             "Monument Heights",
+                                                             "New Park",
+                                                             "Nooitgedacht",
+                                                             "Orania",
+                                                             "Palm Springs",
+                                                             "Rhodesdene",
+                                                             "Roodepoort",
+                                                             "Roydal",
+                                                             "Schmidtsdrift",
+                                                             "Square Hill Park",
+                                                             "Tendai",
+                                                             "Verwoerdburg",
+                                                             "West End"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Springbok",
+                                             "suburbs":  [
+                                                             "Bergsig",
+                                                             "Confestation",
+                                                             "Nababeep",
+                                                             "Okiep",
+                                                             "Springbok Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Upington",
+                                             "suburbs":  [
+                                                             "Askam",
+                                                             "Brandboom",
+                                                             "Daberas",
+                                                             "Kalahari",
+                                                             "Keimoes",
+                                                             "Louisvale",
+                                                             "Mier",
+                                                             "Morning Glory",
+                                                             "Nabably",
+                                                             "Olyvenhoutsdrift",
+                                                             "Pavlion",
+                                                             "Raaswater",
+                                                             "Rietfontein",
+                                                             "Swartkopdam",
+                                                             "Upington Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Kuruman",
+                                             "suburbs":  [
+                                                             "Bendell",
+                                                             "Bothithong",
+                                                             "Ga-Mocean",
+                                                             "Harding",
+                                                             "Kuruman Central",
+                                                             "Lekete",
+                                                             "Mothibistad",
+                                                             "Ntsubane",
+                                                             "Seodin",
+                                                             "Wrenchville"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Kathu",
+                                             "suburbs":  [
+                                                             "Kathu Central",
+                                                             "Sishen",
+                                                             "Tshipinini"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "De Aar",
+                                             "suburbs":  [
+                                                             "De Aar Central",
+                                                             "Nonzwakazi"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Colesberg",
+                                             "suburbs":  [
+                                                             "Colesberg Central",
+                                                             "Klipfontein"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Calvinia",
+                                             "suburbs":  [
+                                                             "Calvinia Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Kakamas",
+                                             "suburbs":  [
+                                                             "Kakamas Central",
+                                                             "Louisvale"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Keimoes",
+                                             "suburbs":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Pofadder",
+                                             "suburbs":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Port Nolloth",
+                                             "suburbs":  [
+
+                                                         ]
+                                         }
+                                     ]
+                      },
+                      {
+                          "name":  "Western Cape",
+                          "code":  "WC",
+                          "cities":  [
+                                         {
+                                             "name":  "Cape Town",
+                                             "suburbs":  [
+                                                             "Athlone",
+                                                             "Bantry Bay",
+                                                             "Beacon Valley",
+                                                             "Bellville",
+                                                             "Belville",
+                                                             "Bishopscourt",
+                                                             "Bothasig",
+                                                             "Camps Bay",
+                                                             "Claremont",
+                                                             "Constantia",
+                                                             "Crawford",
+                                                             "Durbanville",
+                                                             "Edgemead",
+                                                             "Elsie\u0027s River",
+                                                             "Firgrove",
+                                                             "Fish Hoek",
+                                                             "Goodwood",
+                                                             "Gordons Bay",
+                                                             "Grassy Park",
+                                                             "Green Point",
+                                                             "Hanover Park",
+                                                             "Hout Bay",
+                                                             "Kalk Bay",
+                                                             "Kensington",
+                                                             "Khayelitsha",
+                                                             "Kirstenhof",
+                                                             "Lakeside",
+                                                             "Langa",
+                                                             "Lavender Hill",
+                                                             "Manenberg",
+                                                             "Milnerton",
+                                                             "Mitchells Plain",
+                                                             "Mouille Point",
+                                                             "Muizenberg",
+                                                             "Newlands",
+                                                             "Noordhoek",
+                                                             "Nyanga",
+                                                             "Observatory",
+                                                             "Parow",
+                                                             "Pelican Park",
+                                                             "Plumstead",
+                                                             "Rondebosch",
+                                                             "Rondebosch East",
+                                                             "Salt River",
+                                                             "Scarborough",
+                                                             "Sea Point",
+                                                             "Seaside",
+                                                             "Simon\u0027s Town",
+                                                             "St James",
+                                                             "Strandfontein",
+                                                             "Sun Valley",
+                                                             "Table View",
+                                                             "Tamboerskloof",
+                                                             "Tokai",
+                                                             "Trafalgar",
+                                                             "Tygerberg",
+                                                             "Uitsig",
+                                                             "Vasco",
+                                                             "Victoria Road",
+                                                             "Vineyard",
+                                                             "Wagen",
+                                                             "Walmer Estate",
+                                                             "Westlake",
+                                                             "Westridge",
+                                                             "Wittebome",
+                                                             "Woodlands",
+                                                             "Woodstock",
+                                                             "Wynberg",
+                                                             "Zoo"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Stellenbosch",
+                                             "suburbs":  [
+                                                             "Brandwacht",
+                                                             "Cloetesville",
+                                                             "Dalsig",
+                                                             "De Zalze",
+                                                             "Jamestown",
+                                                             "Kayamandi",
+                                                             "Kylemore",
+                                                             "Lanzerac",
+                                                             "Mostertsdrift",
+                                                             "Paradyskloof",
+                                                             "Stellenbosch Central",
+                                                             "Tennantville",
+                                                             "Uniepark",
+                                                             "Welzin"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Paarl",
+                                             "suburbs":  [
+                                                             "Cabernet",
+                                                             "Chicago",
+                                                             "Donegal",
+                                                             "Fairview",
+                                                             "Franschhoek",
+                                                             "Groenberg",
+                                                             "Hamberg",
+                                                             "Hugo Street",
+                                                             "Klein Drakenstein",
+                                                             "Northern Paarl",
+                                                             "Paarl Central",
+                                                             "Paarl East",
+                                                             "Paarl Valley",
+                                                             "Perle Valley",
+                                                             "Perle",
+                                                             "Physalia",
+                                                             "Southern Paarl",
+                                                             "Val de Vie",
+                                                             "Wellington"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Somerset West",
+                                             "suburbs":  [
+                                                             "Balmoral",
+                                                             "Broadlands",
+                                                             "De Hoop",
+                                                             "Firgrove",
+                                                             "Gordon\u0027s Bay",
+                                                             "Helderberg",
+                                                             "Lekkerwater",
+                                                             "Lovenstein",
+                                                             "Macassar",
+                                                             "Nomzamo",
+                                                             "Onverwacht",
+                                                             "Paardevlei",
+                                                             "Parelvlei",
+                                                             "Somerset West Central",
+                                                             "Steynsrust",
+                                                             "Vergelegen",
+                                                             "Westridge"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Strand",
+                                             "suburbs":  [
+                                                             "Baden Powell",
+                                                             "Gants Centre",
+                                                             "Lwandle",
+                                                             "Somerset West",
+                                                             "Strand Central",
+                                                             "Strandfontein",
+                                                             "The Strand"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Bellville",
+                                             "suburbs":  [
+                                                             "Bellville Central",
+                                                             "Bellville East",
+                                                             "Bellville South",
+                                                             "Beta",
+                                                             "Blomtuine",
+                                                             "De La Haye",
+                                                             "Doordekraal",
+                                                             "Glenhaven",
+                                                             "Kraaifontein",
+                                                             "Oakdale",
+                                                             "Parow",
+                                                             "Scott Estate",
+                                                             "Stikland",
+                                                             "Tygervallei"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Merweville",
+                                             "suburbs":  [
+
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Khayelitsha",
+                                             "suburbs":  [
+                                                             "B Section",
+                                                             "C Section",
+                                                             "E Section",
+                                                             "F Section",
+                                                             "G Section",
+                                                             "Harare",
+                                                             "Kuyasa",
+                                                             "Makhaza",
+                                                             "Site B",
+                                                             "Site C",
+                                                             "Township"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Mitchells Plain",
+                                             "suburbs":  [
+                                                             "Beacon Valley",
+                                                             "Beaufort West",
+                                                             "Eastridge",
+                                                             "Gourdon",
+                                                             "Hanover Park",
+                                                             "Hazendal",
+                                                             "Lentegeur",
+                                                             "Lost City",
+                                                             "Manenberg",
+                                                             "Morgenster",
+                                                             "Portlands",
+                                                             "Rocklands",
+                                                             "Salber",
+                                                             "Steenberg",
+                                                             "Steenberg Ext",
+                                                             "Tafelsig",
+                                                             "Westridge"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Atlantis",
+                                             "suburbs":  [
+                                                             "Atlantis Central",
+                                                             "Atlantis Ext",
+                                                             "Robinsvale",
+                                                             "Waverley"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Ceres",
+                                             "suburbs":  [
+                                                             "Ceres Central",
+                                                             "Op-die-Berg",
+                                                             "Prince Alfred Hamlet",
+                                                             "Touws River",
+                                                             "Wolseley"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Worcester",
+                                             "suburbs":  [
+                                                             "Avian Park part",
+                                                             "Bree River",
+                                                             "De Doorns",
+                                                             "Esselen Park",
+                                                             "Montagu",
+                                                             "Nuy",
+                                                             "Roodepan",
+                                                             "Van Riebeek Park",
+                                                             "Worcester Central",
+                                                             "Zandvliet"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Hermanus",
+                                             "suburbs":  [
+                                                             "Betty\u0027s Bay",
+                                                             "Fisherhaven",
+                                                             "Hemel-en-Aarde",
+                                                             "Hermanus Central",
+                                                             "Kleinmond",
+                                                             "Onrus River",
+                                                             "Sandbaai",
+                                                             "Voelhoek",
+                                                             "Whale Coast"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "George",
+                                             "suburbs":  [
+                                                             "Ballots Bay",
+                                                             "Beyers",
+                                                             "Blanco",
+                                                             "Boardwalk",
+                                                             "Boskloof",
+                                                             "Camphersdrift",
+                                                             "Conifer",
+                                                             "Denneoord",
+                                                             "Dormehlsdrift",
+                                                             "Escourt",
+                                                             "Fernridge",
+                                                             "George Central",
+                                                             "Glen Barrie",
+                                                             "Glenhaven",
+                                                             "Heather Park",
+                                                             "Heatherlands",
+                                                             "Herold\u0027s Bay",
+                                                             "Kraaibosch",
+                                                             "LeGood",
+                                                             "Moira",
+                                                             "Outeniqua",
+                                                             "Pacaltsdorp",
+                                                             "Parkdene",
+                                                             "Pinelands",
+                                                             "Riviera",
+                                                             "Sasolburg",
+                                                             "Suidheuwels",
+                                                             "Thembalethu",
+                                                             "Tweeriviere"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Knysna",
+                                             "suburbs":  [
+                                                             "Brackenhill",
+                                                             "Brenton-on-Sea",
+                                                             "Buffels Bay",
+                                                             "Conifers",
+                                                             "Conrad",
+                                                             "Eastford",
+                                                             "Featherbed",
+                                                             "Greenlands",
+                                                             "Hornlee",
+                                                             "Hunter\u0027s Home",
+                                                             "Keurboomstrand",
+                                                             "Kingfisher",
+                                                             "Knysna Central",
+                                                             "Kranshoek",
+                                                             "Lagoon",
+                                                             "Lower Old Place",
+                                                             "Montana",
+                                                             "Myoli Beach",
+                                                             "Noll",
+                                                             "Old Place",
+                                                             "Park Lane",
+                                                             "Rexford",
+                                                             "Rheenendal",
+                                                             "Riverside",
+                                                             "Sedgefield",
+                                                             "Simola Woods",
+                                                             "Sunny Ridge",
+                                                             "Thesen Island",
+                                                             "Welbedacht",
+                                                             "Woodlands"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Mossel Bay",
+                                             "suburbs":  [
+                                                             "Bay View",
+                                                             "Boggoms Bay",
+                                                             "Brandwag",
+                                                             "Danabaai",
+                                                             "Diaz Beach",
+                                                             "Fountains",
+                                                             "Great Brak River",
+                                                             "Hartenbos",
+                                                             "Herbertsdale",
+                                                             "Kwanonqaba",
+                                                             "Little Brak",
+                                                             "Mossel Bay Central",
+                                                             "Mossel Bay Ext",
+                                                             "Point",
+                                                             "Santos",
+                                                             "Uitsig",
+                                                             "Vygeboom"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Oudtshoorn",
+                                             "suburbs":  [
+                                                             "Ararat",
+                                                             "Bonniedale",
+                                                             "De Rust",
+                                                             "Dyer",
+                                                             "Dysselsdorp",
+                                                             "Eastdale",
+                                                             "Ferguson",
+                                                             "Fatima",
+                                                             "Geneva",
+                                                             "Kleinwes",
+                                                             "Mooilooi",
+                                                             "Odendaal",
+                                                             "Oudtshoorn Central",
+                                                             "Rooikruis",
+                                                             "Volmoed"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Swellendam",
+                                             "suburbs":  [
+                                                             "Barrydale",
+                                                             "Bonnieval",
+                                                             "Buffeljagsrivier",
+                                                             "Fauresmith",
+                                                             "Malgas",
+                                                             "Suurbraak",
+                                                             "Swellendam Central",
+                                                             "Stormsvlei"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Montagu",
+                                             "suburbs":  [
+                                                             "Ashbury",
+                                                             "Koo",
+                                                             "Montagu Central",
+                                                             "Touws River"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Robertson",
+                                             "suburbs":  [
+                                                             "Happy Valley",
+                                                             "Klaasvoogds",
+                                                             "McGregor",
+                                                             "Robertson Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Tulbagh",
+                                             "suburbs":  [
+                                                             "Tulbagh Central",
+                                                             "Tulbagh Ext",
+                                                             "Waboomsrivier"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Malmesbury",
+                                             "suburbs":  [
+                                                             "Abbotsdale",
+                                                             "Darling",
+                                                             "Koringberg",
+                                                             "Malmesbury Central",
+                                                             "Mooreesburg",
+                                                             "Riebeeck West",
+                                                             "Riebeek Kasteel"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Vredenburg",
+                                             "suburbs":  [
+                                                             "Columbine",
+                                                             "Langebaan",
+                                                             "Paternoster",
+                                                             "Saladanha",
+                                                             "Saldanha Bay",
+                                                             "St Helena Bay",
+                                                             "Velddrif",
+                                                             "Vredenburg Central"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Saldanha",
+                                             "suburbs":  [
+                                                             "Bitterfontein",
+                                                             "Hopefield",
+                                                             "Langebaan",
+                                                             "St Helena Bay"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Franschhoek",
+                                             "suburbs":  [
+                                                             "Franschhoek Central",
+                                                             "La Cotte",
+                                                             "Theewaterskloof"
+                                                         ]
+                                         },
+                                         {
+                                             "name":  "Wellington",
+                                             "suburbs":  [
+                                                             "Bainskloof",
+                                                             "New Orleans",
+                                                             "Wellington Central"
+                                                         ]
+                                         }
+                                     ]
+                      }
+                  ]
+}
