@@ -1,67 +1,79 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
-import 'package:path_provider/path_provider.dart';
 
-/// Firebase Storage uploads for listing pictures.
-/// Path: listings/{advertiserUid}/{listingId}/{fileName}
-/// Images are compressed (max 1600px, JPEG quality 70) before upload.
-/// If compression fails the original file is uploaded instead.
+/// Card-free (Firebase Spark) image encoder for listing pictures.
+///
+/// Instead of requiring Cloud Storage for Firebase (Blaze plan / card),
+/// each picture is compressed to <= ~95 KB JPEG and stored inline as a
+/// `data:image/jpeg;base64,...` URI right inside the listing document.
+/// 6 images × <= 95 KB raw ≈ <= 760 KB base64, safely under Firestore's
+/// 1 MiB document limit — and images work offline in the Black Book too.
+///
+/// If you later move to Firebase Storage or Cloudflare R2, replace only
+/// this class; [ListingImage] already supports both `data:` and `http(s)://`.
 class StorageService {
-  StorageService([FirebaseStorage? storage])
-      : _storage = storage ?? FirebaseStorage.instance;
+  StorageService();
 
-  final FirebaseStorage _storage;
+  static const int _maxImageBytes = 95 * 1024; // ~127 KB once base64-encoded
 
-  Future<File> _compress(File file) async {
-    try {
-      final dir = await getTemporaryDirectory();
-      final targetPath =
-          '${dir.path}/compressed_${DateTime.now().microsecondsSinceEpoch}.jpg';
-      final result = await FlutterImageCompress.compressAndGetFile(
-        file.absolute.path,
-        targetPath,
-        minWidth: 1600,
-        minHeight: 1600,
-        quality: 70,
-        format: CompressFormat.jpeg,
-      );
-      // compressAndGetFile returns an XFile on current versions.
-      return result == null ? file : File(result.path);
-    } catch (_) {
-      return file; // fall back to the original
-    }
-  }
+  static const List<(int maxSide, int quality)> _compressionSteps = [
+    (1024, 68),
+    (960, 58),
+    (800, 52),
+    (640, 48),
+    (480, 40),
+    (360, 32),
+  ];
 
-  /// Compresses [file] and uploads it, returning the download URL.
+  /// Compresses [file] to fit safely inside a Firestore document and
+  /// returns a `data:image/jpeg;base64,...` URI.
   Future<String> uploadListingImage({
     required File file,
     required String advertiserUid,
     required String listingId,
     required int index,
   }) async {
-    final compressed = await _compress(file);
-    final ext = compressed.path.split('.').last.toLowerCase();
-    // Timestamp in the name avoids overwriting an existing image_object
-    // when pictures were removed from the middle of the list.
-    final stamp = DateTime.now().microsecondsSinceEpoch;
-    final name = 'image_${index}_$stamp.${ext.isEmpty ? 'jpg' : ext}';
-    final ref = _storage
-        .ref('listings/$advertiserUid/$listingId/$name');
-    await ref.putFile(
-      compressed,
-      SettableMetadata(contentType: 'image/jpeg'),
+    Uint8List? best;
+    for (final (maxSide, quality) in _compressionSteps) {
+      try {
+        final bytes = await FlutterImageCompress.compressWithFile(
+          file.absolute.path,
+          minWidth: maxSide,
+          minHeight: maxSide,
+          quality: quality,
+          format: CompressFormat.jpeg,
+        );
+        if (bytes != null && bytes.isNotEmpty) {
+          if (best == null || bytes.length < best.length) {
+            best = bytes;
+          }
+          if (bytes.length <= _maxImageBytes) {
+            return 'data:image/jpeg;base64,${base64Encode(bytes)}';
+          }
+        }
+      } catch (_) {
+        // Try the next step or raw fallback below.
+      }
+    }
+
+    if (best != null && best.length <= 105 * 1024) {
+      return 'data:image/jpeg;base64,${base64Encode(best)}';
+    }
+
+    final raw = await file.readAsBytes();
+    if (raw.length <= _maxImageBytes) {
+      return 'data:image/jpeg;base64,${base64Encode(raw)}';
+    }
+
+    throw StateError(
+      'Image ${index + 1} is too large to save on the free plan '
+      '(could not compress under 100 KB). Try cropping or choosing a smaller photo.',
     );
-    return ref.getDownloadURL();
   }
 
-  /// Best-effort delete of a previously uploaded image by its URL.
-  Future<void> deleteByUrl(String url) async {
-    try {
-      await _storage.refFromURL(url).delete();
-    } catch (_) {
-      // Already gone / never uploaded — ignore.
-    }
-  }
+  /// No-op for inline `data:` URIs (removed when the listing document saves).
+  Future<void> deleteByUrl(String url) async {}
 }

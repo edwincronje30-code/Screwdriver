@@ -110,6 +110,19 @@ class AdminAdvertiserService {
       'paidUntil': Timestamp.fromDate(newPaidUntil),
       'lastPaymentDate': FieldValue.serverTimestamp(),
     });
+    // Sync denormalised subscription fields onto every listing owned by
+    // this advertiser so Spark-plan public queries stay accurate without
+    // Cloud Functions.
+    final listingsSnap = await _db
+        .collection(Collections.listings)
+        .where('advertiserUid', isEqualTo: advertiser.uid)
+        .get();
+    for (final doc in listingsSnap.docs) {
+      batch.update(doc.reference, {
+        'advertiserSubscriptionStatus': newStatus.storageValue,
+        'advertiserPaidUntil': Timestamp.fromDate(newPaidUntil),
+      });
+    }
     batch.set(_payments(advertiser.uid).doc(), {
       'amount': amount,
       'currency': 'ZAR',
@@ -151,15 +164,27 @@ class AdminAdvertiserService {
     );
   }
 
-  Future<void> setBlocked(Advertiser advertiser, bool blocked) {
+  Future<void> setBlocked(Advertiser advertiser, bool blocked) async {
     final status = blocked
         ? SubscriptionStatus.blocked
         : (advertiser.paidUntil.isAfter(DateTime.now())
             ? SubscriptionStatus.active
             : SubscriptionStatus.expired);
-    return _advertisers.doc(advertiser.uid).update({
+    final batch = _db.batch();
+    batch.update(_advertisers.doc(advertiser.uid), {
       'subscriptionStatus': status.storageValue,
     });
+    final listingsSnap = await _db
+        .collection(Collections.listings)
+        .where('advertiserUid', isEqualTo: advertiser.uid)
+        .get();
+    for (final doc in listingsSnap.docs) {
+      batch.update(doc.reference, {
+        'advertiserSubscriptionStatus': status.storageValue,
+        'advertiserPaidUntil': Timestamp.fromDate(advertiser.paidUntil),
+      });
+    }
+    await batch.commit();
   }
 
   /// Creates a new advertiser account end-to-end:

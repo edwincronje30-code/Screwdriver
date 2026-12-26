@@ -7,8 +7,8 @@ import 'package:shared/shared.dart';
 /// *prove* visibility, so `firestore.rules` (`publicVisibleDenorm`) can
 /// approve the query:
 ///   isActive == true
-///   advertiserSubscriptionStatus == 'active'   (denormalised, server-set)
-///   advertiserPaidUntil > now                  (denormalised, server-set)
+///   advertiserSubscriptionStatus == 'active'   (denormalised, admin-synced)
+///   advertiserPaidUntil > now                  (denormalised, admin-synced)
 ///   + province / city / suburb equality filters
 /// Results are sorted client-side by updatedAt (an inequality filter on
 /// advertiserPaidUntil cannot be combined with a server orderBy on a
@@ -75,29 +75,41 @@ class ListingService {
     });
   }
 
-  /// Creates or updates a listing from a *client-safe* map only.
-  /// This map must never contain advertiserSubscriptionStatus /
-  /// advertiserPaidUntil — those are server-maintained and the rules
-  /// reject client writes to them.
+  /// Creates or updates a listing. On create (and optional sync on update),
+  /// stamps `advertiserSubscriptionStatus` / `advertiserPaidUntil` from
+  /// the live `advertisers/{uid}` document — `firestore.rules` verifies they
+  /// match exactly so clients can never forge payment status.
   Future<String> saveListing({
     String? existingId,
     bool isNew = false,
     required Map<String, dynamic> clientMap,
   }) async {
+    final data = Map<String, dynamic>.of(clientMap);
+    final uid = data['advertiserUid'] as String?;
+    if (uid != null && uid.isNotEmpty) {
+      final advSnap = await _db.collection(Collections.advertisers).doc(uid).get();
+      if (!advSnap.exists) {
+        throw StateError('Advertiser profile not found. Ask the admin to set up your account.');
+      }
+      final adv = advSnap.data()!;
+      data['advertiserSubscriptionStatus'] = adv['subscriptionStatus'];
+      data['advertiserPaidUntil'] = adv['paidUntil'];
+    }
     if (isNew) {
       // set() (not update()) — the doc does not exist yet, but the id was
       // generated up-front so image paths could reference it.
-      final ref =
-          (existingId != null && existingId.isNotEmpty) ? _listings.doc(existingId) : _listings.doc();
-      await ref.set(clientMap);
+      final ref = (existingId != null && existingId.isNotEmpty)
+          ? _listings.doc(existingId)
+          : _listings.doc();
+      await ref.set(data);
       return ref.id;
     }
     if (existingId != null && existingId.isNotEmpty) {
-      await _listings.doc(existingId).update(clientMap);
+      await _listings.doc(existingId).update(data);
       return existingId;
     }
     final ref = _listings.doc();
-    await ref.set(clientMap);
+    await ref.set(data);
     return ref.id;
   }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared/shared.dart';
 
 import '../core/format.dart';
+import '../widgets/listing_image.dart';
 
 /// Card for a listing in the public list and the Black Book.
 /// Shows thumbnail, title, location and a Black Book heart toggle.
@@ -43,8 +44,8 @@ class ListingCard extends StatelessWidget {
                       color: theme.colorScheme.surfaceContainerHighest,
                       child: const Icon(Icons.image_not_supported_outlined, size: 36),
                     )
-                  : Image.network(
-                      listing.imageUrls.first,
+                  : ListingImage(
+                      source: listing.imageUrls.first,
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => Container(
                         color: theme.colorScheme.surfaceContainerHighest,

@@ -3,6 +3,7 @@ import 'package:shared/shared.dart';
 
 import '../core/format.dart';
 import '../data/local_store.dart';
+import '../widgets/listing_image.dart';
 import 'photo_viewer_screen.dart';
 
 /// Full listing: description, service chips, location, all 6 pictures
@@ -57,8 +58,8 @@ class ListingDetailScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      child: Image.network(
-                        listing.imageUrls[index],
+                      child: ListingImage(
+                        source: listing.imageUrls[index],
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => Container(
                           color: theme.colorScheme.surfaceContainerHighest,

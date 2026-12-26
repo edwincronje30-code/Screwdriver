@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/listing_image.dart';
+
 /// Fullscreen lightbox: swipe left/right through all images, pinch to zoom.
 class PhotoViewerScreen extends StatefulWidget {
   const PhotoViewerScreen({
@@ -50,8 +52,8 @@ class _PhotoViewerScreenState extends State<PhotoViewerScreen> {
             minScale: 0.5,
             maxScale: 5,
             child: Center(
-              child: Image.network(
-                widget.imageUrls[index],
+              child: ListingImage(
+                source: widget.imageUrls[index],
                 fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) => const Icon(
                   Icons.broken_image_outlined,

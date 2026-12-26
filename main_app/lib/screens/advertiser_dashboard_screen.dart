@@ -4,6 +4,7 @@ import 'package:shared/shared.dart';
 import '../core/format.dart';
 import '../data/advertiser_auth_service.dart';
 import '../data/listing_service.dart';
+import '../widgets/listing_image.dart';
 import 'advertiser_login_screen.dart';
 import 'listing_edit_screen.dart';
 
@@ -199,8 +200,8 @@ class AdvertiserDashboardScreen extends StatelessWidget {
                                     : SizedBox(
                                         width: 48,
                                         height: 48,
-                                        child: Image.network(
-                                          listing.imageUrls.first,
+                                        child: ListingImage(
+                                          source: listing.imageUrls.first,
                                           fit: BoxFit.cover,
                                           errorBuilder: (_, __, ___) =>
                                               const Icon(Icons.broken_image_outlined),

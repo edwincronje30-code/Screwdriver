@@ -7,6 +7,7 @@ import 'package:shared/shared.dart';
 
 import '../data/listing_service.dart';
 import '../data/storage_service.dart';
+import '../widgets/listing_image.dart';
 import '../widgets/location_cascade.dart';
 
 /// Create/edit one listing: title, description, service tags,
@@ -125,8 +126,8 @@ class _ListingEditScreenState extends State<ListingEditScreen> {
         uploadedUrls.add(url);
       }
 
-      // Client-safe map only: NO advertiserSubscriptionStatus /
-      // advertiserPaidUntil (server-maintained; rules reject them).
+      // ListingService.saveListing stamps the live advertiser subscription
+      // fields from advertisers/{uid}; rules verify they match exactly.
       final clientMap = <String, dynamic>{
         'advertiserUid': widget.advertiserUid,
         'title': _titleController.text.trim(),
@@ -269,8 +270,8 @@ class _ListingEditScreenState extends State<ListingEditScreen> {
                     fit: StackFit.expand,
                     children: [
                       if (isExisting)
-                        Image.network(
-                          _existingUrls[index],
+                        ListingImage(
+                          source: _existingUrls[index],
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) =>
                               const Icon(Icons.broken_image_outlined),
