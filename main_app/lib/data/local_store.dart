@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 abstract final class _Keys {
   static const favoriteLocations = 'favorite_locations_v1';
   static const blackBook = 'black_book_v1';
+  static const ageGateAccepted = 'age_gate_accepted_v3';
 }
 
 /// A saved Province/City/Suburb combination (suburb may be empty =
@@ -58,12 +59,16 @@ class BlackBookEntry {
         'title': listing.title,
         'description': listing.description,
         'services': listing.services,
+        'nonServices': listing.nonServices,
         'province': listing.province,
         'city': listing.city,
         'suburb': listing.suburb,
         'imageUrls': listing.imageUrls,
         'isActive': listing.isActive,
         'updatedAt': listing.updatedAt.toIso8601String(),
+        'ownerAccountType': listing.ownerAccountType,
+        'advertiserUsername': listing.advertiserUsername,
+        'advertiserBusinessName': listing.advertiserBusinessName,
       };
 
   factory BlackBookEntry.fromJson(Map<String, dynamic> json) =>
@@ -75,8 +80,8 @@ class BlackBookEntry {
       );
 }
 
-/// Local persistence (SharedPreferences): favorite locations + Black Book.
-/// Listen to [version] to rebuild UI after any change.
+/// Local persistence (SharedPreferences): favorite locations, Black Book,
+/// and 18+ age gate consent flag.
 class LocalStore {
   LocalStore._(this._prefs);
 
@@ -85,6 +90,9 @@ class LocalStore {
   final ValueNotifier<int> version = ValueNotifier<int>(0);
   final List<FavoriteLocation> favoriteLocations = [];
   final List<BlackBookEntry> blackBook = [];
+  bool _ageGateAccepted = false;
+
+  bool get ageGateAccepted => _ageGateAccepted;
 
   static Future<LocalStore> create() async {
     final store = LocalStore._(await SharedPreferences.getInstance());
@@ -93,11 +101,13 @@ class LocalStore {
   }
 
   void _load() {
+    _ageGateAccepted = _prefs.getBool(_Keys.ageGateAccepted) ?? false;
+
     favoriteLocations.clear();
     for (final raw in _prefs.getStringList(_Keys.favoriteLocations) ?? []) {
       try {
-        favoriteLocations
-            .add(FavoriteLocation.fromJson(jsonDecode(raw) as Map<String, dynamic>));
+        favoriteLocations.add(
+            FavoriteLocation.fromJson(jsonDecode(raw) as Map<String, dynamic>));
       } catch (_) {
         // Skip corrupt entry.
       }
@@ -105,8 +115,8 @@ class LocalStore {
     blackBook.clear();
     for (final raw in _prefs.getStringList(_Keys.blackBook) ?? []) {
       try {
-        blackBook
-            .add(BlackBookEntry.fromJson(jsonDecode(raw) as Map<String, dynamic>));
+        blackBook.add(
+            BlackBookEntry.fromJson(jsonDecode(raw) as Map<String, dynamic>));
       } catch (_) {
         // Skip corrupt entry.
       }
@@ -122,6 +132,12 @@ class LocalStore {
       _Keys.blackBook,
       blackBook.map((b) => jsonEncode(b.toJson())).toList(),
     );
+    version.value++;
+  }
+
+  Future<void> acceptAgeGate() async {
+    _ageGateAccepted = true;
+    await _prefs.setBool(_Keys.ageGateAccepted, true);
     version.value++;
   }
 

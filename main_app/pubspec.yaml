@@ -1,7 +1,7 @@
 name: main_app
-description: SA Listings — public browsing app + hidden Advertiser Portal.
+description: SA Listings — public browsing app + Member & Advertiser Portals.
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -19,6 +19,9 @@ dependencies:
   shared_preferences: ^2.3.2
   image_picker: ^1.1.2
   flutter_image_compress: ^2.3.0
+  http: ^1.2.2
+  file_picker: ^8.1.4
+  url_launcher: ^6.3.1
 
 dev_dependencies:
   flutter_test:

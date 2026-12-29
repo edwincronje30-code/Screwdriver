@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/local_store.dart';
 import '../widgets/listing_card.dart';
+import '../widgets/support_footer.dart';
 import 'listing_detail_screen.dart';
 
 /// Black Book: locally saved listings (with offline snapshots),
@@ -15,6 +16,7 @@ class BlackBookScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Black Book')),
+      bottomNavigationBar: const GlobalSupportFooter(),
       body: ListenableBuilder(
         listenable: store.version,
         builder: (context, _) {

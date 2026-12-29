@@ -130,7 +130,14 @@ jobs:
 
       - name: Build release APK (main_app)
         working-directory: main_app
-        run: flutter build apk --release
+        env:
+          MAILER_API_URL: ${{ secrets.MAILER_API_URL }}
+        run: |
+          if [ -n "$MAILER_API_URL" ]; then
+            flutter build apk --release --dart-define=MAILER_API_URL="$MAILER_API_URL"
+          else
+            flutter build apk --release
+          fi
 
       - name: Upload MainApp APK artifact
         uses: actions/upload-artifact@v4

@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:shared/shared.dart';
 
 import '../data/advertiser_auth_service.dart';
+import '../widgets/forgot_password_dialog.dart';
+import '../widgets/support_footer.dart';
 import 'advertiser_dashboard_screen.dart';
+import 'register_screen.dart';
 
-/// Advertiser Portal login: Username + Password.
-/// Username resolves to an email via `usernames/{username}` (preferred)
-/// or the synthesized `username@yourapp.local` address.
+/// Advertiser Portal login: Username + Password, Forgot Password link
+/// (Requirement 6), Sign Up link (Requirement 5), and global footer.
 class AdvertiserLoginScreen extends StatefulWidget {
   const AdvertiserLoginScreen({
     super.key,
@@ -60,7 +62,7 @@ class _AdvertiserLoginScreenState extends State<AdvertiserLoginScreen> {
         _error = switch (e.code) {
           'user-not-found' || 'wrong-password' || 'invalid-credential' =>
             'Incorrect username or password.',
-          'invalid-email' => 'That username is not valid.',
+          'invalid-email' => 'That username or email is not valid.',
           'user-disabled' => 'This account has been disabled. Contact the admin.',
           'too-many-requests' =>
             'Too many failed attempts. Wait a few minutes and try again.',
@@ -79,6 +81,7 @@ class _AdvertiserLoginScreenState extends State<AdvertiserLoginScreen> {
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Advertiser Login')),
+      bottomNavigationBar: const GlobalSupportFooter(),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -97,15 +100,14 @@ class _AdvertiserLoginScreenState extends State<AdvertiserLoginScreen> {
                 child: Padding(
                   padding: EdgeInsets.all(12),
                   child: Text(
-                    'Firebase is not configured yet, so login is disabled. '
-                    'Run `flutterfire configure` in main_app/ — see ../README.md.',
+                    'Firebase is not configured yet, so login is disabled.',
                   ),
                 ),
               ),
             TextFormField(
               controller: _usernameController,
               decoration: const InputDecoration(
-                labelText: 'Username',
+                labelText: 'Username or Email',
                 prefixIcon: Icon(Icons.person_outline),
                 border: OutlineInputBorder(),
               ),
@@ -131,11 +133,21 @@ class _AdvertiserLoginScreenState extends State<AdvertiserLoginScreen> {
               validator: (v) =>
                   (v == null || v.isEmpty) ? 'Enter your password' : null,
             ),
+            // Requirement 6: Forgot Password link on Advertiser login page.
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: widget.firebaseReady
+                    ? () => showForgotPasswordDialog(context)
+                    : null,
+                child: const Text('Forgot Password?'),
+              ),
+            ),
             if (_error != null) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
             ],
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
             FilledButton(
               onPressed: _busy || !widget.firebaseReady ? null : _login,
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
@@ -148,9 +160,18 @@ class _AdvertiserLoginScreenState extends State<AdvertiserLoginScreen> {
                   : const Text('Login'),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'No account yet? Accounts are created by the admin — contact us to get yours.',
-              textAlign: TextAlign.center,
+            OutlinedButton.icon(
+              icon: const Icon(Icons.person_add_outlined),
+              label: const Text('Sign Up as an Advertiser'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => RegisterScreen(
+                    firebaseReady: widget.firebaseReady,
+                    catalog: widget.catalog,
+                    initialAccountType: 'advertiser',
+                  ),
+                ),
+              ),
             ),
           ],
         ),

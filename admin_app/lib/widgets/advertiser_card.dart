@@ -3,6 +3,7 @@ import 'package:shared/shared.dart';
 
 import '../core/format.dart';
 import '../models/admin_views.dart';
+import 'flashing_alert.dart';
 
 Color categoryColor(BuildContext context, AdminStatusCategory category) {
   return switch (category) {
@@ -14,12 +15,20 @@ Color categoryColor(BuildContext context, AdminStatusCategory category) {
 }
 
 /// Dashboard card: business + username, location, listing visibility,
-/// subscription badge, exact countdown.
+/// subscription badge, exact countdown, plus flashing RED/PURPLE scam alerts.
 class AdvertiserCard extends StatelessWidget {
-  const AdvertiserCard({super.key, required this.item, required this.onTap});
+  const AdvertiserCard({
+    super.key,
+    required this.item,
+    required this.onTap,
+    this.hasRedScamFlag = false,
+    this.hasPurpleScamResponse = false,
+  });
 
   final AdvertiserListItem item;
   final VoidCallback onTap;
+  final bool hasRedScamFlag;
+  final bool hasPurpleScamResponse;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +51,29 @@ class AdvertiserCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (hasRedScamFlag || hasPurpleScamResponse) ...[
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    if (hasRedScamFlag)
+                      const FlashingAlertBanner(
+                        compact: true,
+                        color: Color(AppPalette.scamRedAlert),
+                        icon: Icons.report_problem,
+                        title: 'SCAM FLAG',
+                      ),
+                    if (hasPurpleScamResponse)
+                      const FlashingAlertBanner(
+                        compact: true,
+                        color: Color(AppPalette.scamPurpleAlert),
+                        icon: Icons.rate_review,
+                        title: 'RESPONSE REVIEW',
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+              ],
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -56,8 +88,10 @@ class AdvertiserCard extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         Text(
-                          '@${advertiser.username}',
+                          '@${advertiser.username} • ${advertiser.email}',
                           style: theme.textTheme.bodySmall,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ),
@@ -104,7 +138,8 @@ class AdvertiserCard extends StatelessWidget {
                     color: item.hasActiveListing ? null : theme.colorScheme.error,
                   ),
                   const SizedBox(width: 6),
-                  Text('$visibility (${item.activeListingCount}/${item.listingCount} listings live)'),
+                  Text(
+                      '$visibility (${item.activeListingCount}/${item.listingCount} listings live)'),
                 ],
               ),
               const SizedBox(height: 8),

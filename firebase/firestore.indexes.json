@@ -48,6 +48,22 @@
         { "fieldPath": "subscriptionStatus", "order": "ASCENDING" },
         { "fieldPath": "paidUntil", "order": "ASCENDING" }
       ]
+    },
+    {
+      "collectionGroup": "scam_flags",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "advertiserUid", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "proof_of_payments",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "uid", "order": "ASCENDING" },
+        { "fieldPath": "createdAt", "order": "DESCENDING" }
+      ]
     }
   ],
   "fieldOverrides": []

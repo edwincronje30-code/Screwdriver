@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -5,11 +8,8 @@ import 'package:shared/shared.dart';
 
 import '../models/admin_views.dart';
 
-/// Admin-side Firestore operations: advertiser list/detail, payment
-/// controls, payment log, and new-advertiser creation.
-///
-/// Every write here relies on `isAdmin()` in firestore.rules
-/// (admins/{uid} doc or `admin` custom claim).
+/// Admin-side Firestore operations for Advertisers, Members, Proofs of Payment,
+/// Scam Flags, Password Resets, Problem Reports, and EFT Payment Details.
 class AdminAdvertiserService {
   AdminAdvertiserService([FirebaseFirestore? db, FirebaseAuth? auth])
       : _db = db ?? FirebaseFirestore.instance,
@@ -21,12 +21,16 @@ class AdminAdvertiserService {
   CollectionReference<Map<String, dynamic>> get _advertisers =>
       _db.collection(Collections.advertisers);
 
-  CollectionReference<Map<String, dynamic>> _payments(String uid) =>
-      _advertisers.doc(uid).collection('payments');
+  CollectionReference<Map<String, dynamic>> get _members =>
+      _db.collection(Collections.members);
 
-  /// All advertisers, combined with their listings (for location /
-  /// visibility summary). Listings are fetched once as a stream and
-  /// joined in memory — fine at this scale, no extra reads per card.
+  CollectionReference<Map<String, dynamic>> _payments(String uid) =>
+      _advertisers.doc(uid).collection(Collections.payments);
+
+  CollectionReference<Map<String, dynamic>> _memberPayments(String uid) =>
+      _members.doc(uid).collection(Collections.payments);
+
+  // ---- Advertisers ----
   Stream<List<AdvertiserListItem>> watchAdvertiserItems() {
     return _advertisers
         .orderBy('businessName')
@@ -52,18 +56,18 @@ class AdminAdvertiserService {
         return AdvertiserListItem(
           advertiser: advertiser,
           listingCount: listings.length,
-          activeListingCount:
-              listings.where((l) => l.isActive).length,
+          activeListingCount: listings.where((l) => l.isActive).length,
           primaryListing: primary,
         );
       }).toList();
     });
   }
 
-  /// Live advertiser document (for the detail header after payment actions).
   Stream<Advertiser?> watchAdvertiser(String uid) {
     return _advertisers.doc(uid).snapshots().map(
-          (snap) => snap.exists ? Advertiser.fromMap(snap.data()!) : null,
+          (snap) => snap.exists && snap.data() != null
+              ? Advertiser.fromMap(snap.data()!)
+              : null,
         );
   }
 
@@ -85,10 +89,6 @@ class AdminAdvertiserService {
             .toList());
   }
 
-  /// Shared write behind Mark-Paid / Custom-Extend / initial payment.
-  /// Updates the advertiser doc and appends a `payments` log entry in
-  /// one batch. [SubscriptionStatus.blocked] is preserved when only the
-  /// date changes (extending a blocked account does not unblock it).
   Future<void> recordPayment({
     required Advertiser advertiser,
     required DateTime newPaidUntil,
@@ -103,16 +103,15 @@ class AdminAdvertiserService {
         : (newPaidUntil.isAfter(now)
             ? SubscriptionStatus.active
             : SubscriptionStatus.expired);
+    final newTier = newPaidUntil.isAfter(now) ? 'paid' : 'free';
 
     final batch = _db.batch();
     batch.update(_advertisers.doc(advertiser.uid), {
       'subscriptionStatus': newStatus.storageValue,
+      'membershipTier': newTier,
       'paidUntil': Timestamp.fromDate(newPaidUntil),
       'lastPaymentDate': FieldValue.serverTimestamp(),
     });
-    // Sync denormalised subscription fields onto every listing owned by
-    // this advertiser so Spark-plan public queries stay accurate without
-    // Cloud Functions.
     final listingsSnap = await _db
         .collection(Collections.listings)
         .where('advertiserUid', isEqualTo: advertiser.uid)
@@ -137,8 +136,6 @@ class AdminAdvertiserService {
     await batch.commit();
   }
 
-  /// "+30 Days": extends from the current paidUntil if still active,
-  /// otherwise 30 days from today.
   Future<void> markPaidPlus30(Advertiser advertiser, {double? amount}) {
     final now = DateTime.now();
     final base = advertiser.paidUntil.isAfter(now) ? advertiser.paidUntil : now;
@@ -150,11 +147,9 @@ class AdminAdvertiserService {
     );
   }
 
-  /// Sets an exact expiry date (date + time from the pickers).
   Future<void> setPaidUntil(Advertiser advertiser, DateTime date,
       {double? amount}) {
-    final daysAdded =
-        date.difference(advertiser.paidUntil).inDays;
+    final daysAdded = date.difference(advertiser.paidUntil).inDays;
     return recordPayment(
       advertiser: advertiser,
       newPaidUntil: date,
@@ -187,20 +182,6 @@ class AdminAdvertiserService {
     await batch.commit();
   }
 
-  /// Creates a new advertiser account end-to-end:
-  /// 1. Auth user via a *secondary* Firebase app instance, so the admin
-  ///    stays signed in on the main app (createUser... on the default
-  ///    instance would hijack the admin's session).
-  ///    Production note: move this into a Cloud Function (Admin SDK)
-  ///    later — client-side account creation relies on Auth sign-up
-  ///    being enabled for this project.
-  /// 2. `advertisers/{uid}` + `usernames/{username}` (+ first payment
-  ///    log entry if a paid period/amount was given) in one batch,
-  ///    written as the admin.
-  ///
-  /// Returns the new advertiser UID. Throws [FirebaseAuthException] for
-  /// e.g. `email-already-in-use`, or [StateError] with a fix-up message
-  /// if the Auth user was created but the Firestore batch failed.
   Future<String> createAdvertiser({
     required String username,
     required String email,
@@ -210,9 +191,9 @@ class AdminAdvertiserService {
     double? amount,
     required FirebaseOptions options,
   }) async {
-    final normalizedUsername = username.trim().toLowerCase();
+    final normalizedUsername = normalizeUsername(username);
+    final normalizedEmail = email.trim().toLowerCase();
 
-    // Username uniqueness pre-check (doc id = username).
     final existing =
         await _db.collection(Collections.usernames).doc(normalizedUsername).get();
     if (existing.exists) {
@@ -228,7 +209,7 @@ class AdminAdvertiserService {
     try {
       final secondaryAuth = FirebaseAuth.instanceFor(app: secondary);
       final credential = await secondaryAuth.createUserWithEmailAndPassword(
-        email: email.trim(),
+        email: normalizedEmail,
         password: password,
       );
       uid = credential.user!.uid;
@@ -241,44 +222,324 @@ class AdminAdvertiserService {
     final paidUntil = now.add(Duration(days: initialPaidDays));
     final isPaid = initialPaidDays > 0;
 
-    try {
-      final batch = _db.batch();
-      batch.set(_advertisers.doc(uid), {
+    final batch = _db.batch();
+    batch.set(_advertisers.doc(uid), {
+      'uid': uid,
+      'username': normalizedUsername,
+      'email': normalizedEmail,
+      'businessName': businessName.trim(),
+      'subscriptionStatus': isPaid ? 'active' : 'expired',
+      'membershipTier': isPaid ? 'paid' : 'free',
+      'paidUntil': Timestamp.fromDate(paidUntil),
+      'lastPaymentDate': isPaid ? Timestamp.fromDate(now) : null,
+      'createdAt': FieldValue.serverTimestamp(),
+      'termsAccepted': false,
+      'termsStatus': 'Created by Admin',
+      'termsAcceptedAt': null,
+      'termsVersion': '',
+      'passwordResetStatus': 'None',
+      'lastPasswordResetAt': null,
+      'greekEnabled': false,
+      'greekDetails': '',
+      'nonServices': <String>[],
+    });
+    batch.set(_db.collection(Collections.usernames).doc(normalizedUsername), {
+      'uid': uid,
+      'email': normalizedEmail,
+      'accountType': 'advertiser',
+    });
+    batch.set(
+      _db.collection(Collections.emails).doc(emailToDocId(normalizedEmail)),
+      {
         'uid': uid,
         'username': normalizedUsername,
-        'email': email.trim(),
-        'businessName': businessName.trim(),
-        'subscriptionStatus':
-            isPaid ? 'active' : 'expired',
-        'paidUntil': Timestamp.fromDate(paidUntil),
-        'lastPaymentDate': isPaid ? Timestamp.fromDate(now) : null,
+        'email': normalizedEmail,
+        'accountType': 'advertiser',
+      },
+    );
+    if (isPaid || amount != null) {
+      batch.set(_payments(uid).doc(), {
+        'amount': amount,
+        'currency': 'ZAR',
+        'paidUntilAfter': Timestamp.fromDate(paidUntil),
+        'previousPaidUntil': Timestamp.fromDate(now),
+        'daysAdded': initialPaidDays,
         'createdAt': FieldValue.serverTimestamp(),
+        'recordedByUid': _auth.currentUser?.uid,
+        'method': 'admin_account_created',
       });
-      batch.set(_db.collection(Collections.usernames).doc(normalizedUsername), {
-        'uid': uid,
-        'email': email.trim(),
-      });
-      if (isPaid || amount != null) {
-        batch.set(_payments(uid).doc(), {
-          'amount': amount,
-          'currency': 'ZAR',
-          'paidUntilAfter': Timestamp.fromDate(paidUntil),
-          'previousPaidUntil': Timestamp.fromDate(now),
-          'daysAdded': initialPaidDays,
-          'createdAt': FieldValue.serverTimestamp(),
-          'recordedByUid': _auth.currentUser?.uid,
-          'method': 'admin_account_created',
-        });
-      }
-      await batch.commit();
-    } catch (e) {
-      throw StateError(
-        'Auth account was created (uid: $uid, email: $email) but the '
-        'Firestore profile failed to save: $e\n'
-        'Create advertisers/$uid and usernames/$normalizedUsername '
-        'manually in the Firebase Console.',
-      );
     }
+    await batch.commit();
     return uid;
+  }
+
+  // ---- Members (Requirements 13 & 14) ----
+  Stream<List<MemberProfile>> watchMembers() {
+    return _members
+        .orderBy('username')
+        .snapshots()
+        .map((snap) => snap.docs
+            .map((d) => MemberProfile.fromMap(d.data()))
+            .toList());
+  }
+
+  Stream<MemberProfile?> watchMember(String uid) {
+    return _members.doc(uid).snapshots().map(
+          (snap) => snap.exists && snap.data() != null
+              ? MemberProfile.fromMap(snap.data()!)
+              : null,
+        );
+  }
+
+  Stream<List<PaymentRecord>> watchMemberPayments(String uid) {
+    return _memberPayments(uid)
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map((s) => s.docs
+            .map((d) => PaymentRecord.fromMap(d.id, d.data()))
+            .toList());
+  }
+
+  Future<void> setMemberPaidPlus30(MemberProfile member, {double? amount}) async {
+    final now = DateTime.now();
+    final base = member.paidUntil.isAfter(now) ? member.paidUntil : now;
+    await updateMemberMembership(
+      member: member,
+      tier: MembershipTier.paid,
+      newPaidUntil: base.add(const Duration(days: 30)),
+      daysAdded: 30,
+      amount: amount,
+      method: 'admin_approve_paid_30d',
+    );
+  }
+
+  Future<void> setMemberFree(MemberProfile member) async {
+    await updateMemberMembership(
+      member: member,
+      tier: MembershipTier.free,
+      newPaidUntil: DateTime.fromMillisecondsSinceEpoch(0),
+      daysAdded: 0,
+      method: 'admin_set_free',
+    );
+  }
+
+  Future<void> updateMemberMembership({
+    required MemberProfile member,
+    required MembershipTier tier,
+    required DateTime newPaidUntil,
+    required int daysAdded,
+    double? amount,
+    String method = 'admin_update',
+  }) async {
+    final now = DateTime.now();
+    final status = member.subscriptionStatus == SubscriptionStatus.blocked
+        ? SubscriptionStatus.blocked
+        : (tier.isPaid && newPaidUntil.isAfter(now)
+            ? SubscriptionStatus.active
+            : SubscriptionStatus.expired);
+
+    final batch = _db.batch();
+    batch.update(_members.doc(member.uid), {
+      'membershipTier': tier.storageValue,
+      'subscriptionStatus': status.storageValue,
+      'paidUntil': Timestamp.fromDate(newPaidUntil),
+      if (tier.isPaid) 'lastPaymentDate': FieldValue.serverTimestamp(),
+    });
+    final listingsSnap = await _db
+        .collection(Collections.listings)
+        .where('advertiserUid', isEqualTo: member.uid)
+        .get();
+    for (final doc in listingsSnap.docs) {
+      batch.update(doc.reference, {
+        'advertiserSubscriptionStatus': status.storageValue,
+        'advertiserPaidUntil': Timestamp.fromDate(newPaidUntil),
+      });
+    }
+    batch.set(_memberPayments(member.uid).doc(), {
+      'amount': amount,
+      'currency': 'ZAR',
+      'paidUntilAfter': Timestamp.fromDate(newPaidUntil),
+      'previousPaidUntil': Timestamp.fromDate(member.paidUntil),
+      'daysAdded': daysAdded,
+      'createdAt': FieldValue.serverTimestamp(),
+      'recordedByUid': _auth.currentUser?.uid,
+      'method': method,
+    });
+    await batch.commit();
+  }
+
+  Future<void> setMemberBlocked(MemberProfile member, bool blocked) async {
+    final status = blocked
+        ? SubscriptionStatus.blocked
+        : (member.membershipTier.isPaid && member.paidUntil.isAfter(DateTime.now())
+            ? SubscriptionStatus.active
+            : SubscriptionStatus.expired);
+    final batch = _db.batch();
+    batch.update(_members.doc(member.uid), {
+      'subscriptionStatus': status.storageValue,
+    });
+    final listingsSnap = await _db
+        .collection(Collections.listings)
+        .where('advertiserUid', isEqualTo: member.uid)
+        .get();
+    for (final doc in listingsSnap.docs) {
+      batch.update(doc.reference, {
+        'advertiserSubscriptionStatus': status.storageValue,
+        'advertiserPaidUntil': Timestamp.fromDate(member.paidUntil),
+      });
+    }
+    await batch.commit();
+  }
+
+  // ---- Proofs of Payment (PDF Access & Approval) ----
+  Stream<List<ProofOfPayment>> watchAllProofsOfPayment() {
+    return _db
+        .collection(Collections.proofOfPayments)
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map((snap) => snap.docs
+            .map((d) => ProofOfPayment.fromMap(d.id, d.data()))
+            .toList());
+  }
+
+  Stream<List<ProofOfPayment>> watchProofsForUser(String uid) {
+    return _db
+        .collection(Collections.proofOfPayments)
+        .where('uid', isEqualTo: uid)
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map((snap) => snap.docs
+            .map((d) => ProofOfPayment.fromMap(d.id, d.data()))
+            .toList());
+  }
+
+  Future<Uint8List> downloadProofPdfBytes(ProofOfPayment pop) async {
+    String base64Pdf = pop.inlinePdfBase64 ?? '';
+    if (base64Pdf.isEmpty && pop.chunkCount > 0) {
+      final snap = await _db
+          .collection(Collections.proofOfPayments)
+          .doc(pop.id)
+          .collection(Collections.chunks)
+          .orderBy('index')
+          .get();
+      base64Pdf = snap.docs.map((d) => (d.data()['data'] as String?) ?? '').join();
+    }
+    if (base64Pdf.isEmpty) {
+      throw StateError('PDF data is empty or unavailable.');
+    }
+    return base64Decode(base64Pdf);
+  }
+
+  Future<void> updateProofStatus({
+    required String popId,
+    required String status, // 'approved' | 'rejected'
+    String note = '',
+  }) {
+    return _db.collection(Collections.proofOfPayments).doc(popId).update({
+      'status': status,
+      'note': note.trim(),
+      'reviewedAt': FieldValue.serverTimestamp(),
+      'reviewedByUid': _auth.currentUser?.uid,
+    });
+  }
+
+  /// Approves a Proof of Payment and automatically activates Paid (+30 days)
+  /// for the corresponding Member or Advertiser!
+  Future<void> approveProofAndActivate(ProofOfPayment pop) async {
+    if (pop.accountType == 'advertiser') {
+      final advDoc = await _advertisers.doc(pop.uid).get();
+      if (advDoc.exists && advDoc.data() != null) {
+        await markPaidPlus30(Advertiser.fromMap(advDoc.data()!));
+      }
+    } else {
+      final memDoc = await _members.doc(pop.uid).get();
+      if (memDoc.exists && memDoc.data() != null) {
+        await setMemberPaidPlus30(MemberProfile.fromMap(memDoc.data()!));
+      }
+    }
+    await updateProofStatus(
+      popId: pop.id,
+      status: 'approved',
+      note: 'Approved & +30 days Paid Membership activated',
+    );
+  }
+
+  // ---- Scam Flags (Requirements 18 & 19) ----
+  Stream<List<ScamFlag>> watchAllScamFlags() {
+    return _db
+        .collection(Collections.scamFlags)
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map((snap) =>
+            snap.docs.map((d) => ScamFlag.fromMap(d.id, d.data())).toList());
+  }
+
+  Stream<List<ScamFlag>> watchFlagsForAdvertiser(String uid) {
+    return _db
+        .collection(Collections.scamFlags)
+        .where('advertiserUid', isEqualTo: uid)
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map((snap) =>
+            snap.docs.map((d) => ScamFlag.fromMap(d.id, d.data())).toList());
+  }
+
+  Future<void> resolveScamFlag(String flagId) {
+    return _db.collection(Collections.scamFlags).doc(flagId).update({
+      'status': ScamFlagStatus.resolved.storageValue,
+      'resolvedAt': FieldValue.serverTimestamp(),
+      'resolvedByUid': _auth.currentUser?.uid,
+    });
+  }
+
+  // ---- Password Reset Status Sync (Requirement 14) ----
+  Stream<List<PasswordResetRequest>> watchPasswordResetsForUser(String uid) {
+    return _db
+        .collection(Collections.passwordResetRequests)
+        .where('uid', isEqualTo: uid)
+        .snapshots()
+        .map((snap) {
+      final list = snap.docs
+          .map((d) => PasswordResetRequest.fromMap(d.id, d.data()))
+          .toList()
+        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      return list;
+    });
+  }
+
+  // ---- Problem Reports ----
+  Stream<List<ProblemReport>> watchProblemReports() {
+    return _db
+        .collection(Collections.problemReports)
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .map((snap) => snap.docs
+            .map((d) => ProblemReport.fromMap(d.id, d.data()))
+            .toList());
+  }
+
+  // ---- EFT Payment Details Config ----
+  Future<Map<String, String>> fetchPaymentDetails() async {
+    final snap = await _db
+        .collection(Collections.config)
+        .doc('payment_details')
+        .get();
+    final d = snap.data() ?? const <String, dynamic>{};
+    return {
+      'bankName': (d['bankName'] as String?) ?? '',
+      'accountHolder': (d['accountHolder'] as String?) ?? 'SA Listings',
+      'accountNumber': (d['accountNumber'] as String?) ?? '',
+      'branchCode': (d['branchCode'] as String?) ?? '',
+      'accountType': (d['accountType'] as String?) ?? 'Cheque / Business',
+      'monthlyFee': (d['monthlyFee'] as String?) ?? '',
+      'referenceHint': (d['referenceHint'] as String?) ?? 'Use your exact Username as reference',
+    };
+  }
+
+  Future<void> savePaymentDetails(Map<String, String> details) {
+    return _db.collection(Collections.config).doc('payment_details').set({
+      ...details,
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
   }
 }

@@ -4,10 +4,15 @@ import 'package:shared/shared.dart';
 import '../data/listing_service.dart';
 import '../data/local_store.dart';
 import '../widgets/listing_card.dart';
+import '../widgets/support_footer.dart';
 import 'listing_detail_screen.dart';
 
-/// Active, paid listings for one Province/City(/Suburb), with keyword
-/// search over title, description and services.
+/// Active, paid listings for one Province/City(/Suburb), with keyword search.
+///
+/// Requirement 15: The "Greek" service block is hidden from normal browsing
+/// and standard listing views, EXCEPT when a user explicitly searches for
+/// "greek" — then matching advertisers appear and the block is revealed on
+/// their detail page.
 class ListingsScreen extends StatefulWidget {
   const ListingsScreen({
     super.key,
@@ -36,13 +41,21 @@ class _ListingsScreenState extends State<ListingsScreen> {
     super.dispose();
   }
 
+  bool get _isGreekSearch => _query.toLowerCase().contains('greek');
+
   bool _matches(Listing listing) {
     if (_query.isEmpty) return true;
     final q = _query.toLowerCase();
+    // Hidden Greek block matches ONLY when the user explicitly searches "greek".
+    if (_isGreekSearch && listing.hasGreekBlock) {
+      return true;
+    }
     return listing.title.toLowerCase().contains(q) ||
         listing.description.toLowerCase().contains(q) ||
         listing.services.any((s) => s.toLowerCase().contains(q)) ||
-        listing.suburb.toLowerCase().contains(q);
+        listing.nonServices.any((s) => s.toLowerCase().contains(q)) ||
+        listing.suburb.toLowerCase().contains(q) ||
+        listing.advertiserBusinessName.toLowerCase().contains(q);
   }
 
   @override
@@ -52,7 +65,7 @@ class _ListingsScreenState extends State<ListingsScreen> {
       appBar: AppBar(
         title: Text(loc.suburb.isEmpty ? loc.city : loc.suburb),
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(44),
+          preferredSize: const Size.fromHeight(48),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
             child: TextField(
@@ -60,6 +73,7 @@ class _ListingsScreenState extends State<ListingsScreen> {
               decoration: const InputDecoration(
                 hintText: 'Search keyword or service…',
                 prefixIcon: Icon(Icons.search),
+                filled: true,
                 border: OutlineInputBorder(),
                 isDense: true,
               ),
@@ -68,12 +82,13 @@ class _ListingsScreenState extends State<ListingsScreen> {
           ),
         ),
       ),
+      bottomNavigationBar: const GlobalSupportFooter(),
       body: !widget.firebaseReady
           ? const Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
                 child: Text(
-                  'Firebase is not configured yet.\nRun `flutterfire configure` in main_app/ — see ../README.md.',
+                  'Firebase is not configured yet.',
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -133,6 +148,7 @@ class _ListingsScreenState extends State<ListingsScreen> {
                               builder: (_) => ListingDetailScreen(
                                 listing: listing,
                                 store: widget.store,
+                                showGreekBlock: _isGreekSearch,
                               ),
                             ),
                           ),

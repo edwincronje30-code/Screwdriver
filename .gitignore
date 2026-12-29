@@ -26,3 +26,8 @@ ui-debug.log
 Thumbs.db
 
 apk-dist/
+
+# Mailer server local state
+server/.env
+server/node_modules/
+

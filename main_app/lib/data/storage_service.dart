@@ -2,22 +2,29 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:shared/shared.dart';
 
 /// Card-free (Firebase Spark) image encoder for listing pictures.
 ///
-/// Instead of requiring Cloud Storage for Firebase (Blaze plan / card),
-/// each picture is compressed to <= ~95 KB JPEG and stored inline as a
-/// `data:image/jpeg;base64,...` URI right inside the listing document.
-/// 6 images × <= 95 KB raw ≈ <= 760 KB base64, safely under Firestore's
-/// 1 MiB document limit — and images work offline in the Black Book too.
+/// Supports BOTH Free (6 images) and Paid (up to 20 images) listings without
+/// exceeding Firestore's 1 MiB document size limit:
+/// - Images within the inline budget (first ~5–6 photos) are stored directly
+///   as `data:image/jpeg;base64,...` inside the listing doc.
+/// - Overflow images (for Paid listings up to 20 photos) are stored in
+///   `listings/{listingId}/media/{mediaId}` and referenced by
+///   `media:{listingId}/{mediaId}`.
 ///
-/// If you later move to Firebase Storage or Cloudflare R2, replace only
-/// this class; [ListingImage] already supports both `data:` and `http(s)://`.
+/// No image moderation or content blocking is applied (Requirement 20).
 class StorageService {
-  StorageService();
+  StorageService([FirebaseFirestore? db])
+      : _db = db ?? FirebaseFirestore.instance;
 
-  static const int _maxImageBytes = 95 * 1024; // ~127 KB once base64-encoded
+  final FirebaseFirestore _db;
+
+  static const int _maxInlineBytes = 90 * 1024;
+  static const int _maxOverflowBytes = 220 * 1024;
 
   static const List<(int maxSide, int quality)> _compressionSteps = [
     (1024, 68),
@@ -28,14 +35,9 @@ class StorageService {
     (360, 32),
   ];
 
-  /// Compresses [file] to fit safely inside a Firestore document and
-  /// returns a `data:image/jpeg;base64,...` URI.
-  Future<String> uploadListingImage({
-    required File file,
-    required String advertiserUid,
-    required String listingId,
-    required int index,
-  }) async {
+  static final Map<String, String> _mediaCache = <String, String>{};
+
+  Future<String> _compressToDataUri(File file, int maxBytes, int index) async {
     Uint8List? best;
     for (final (maxSide, quality) in _compressionSteps) {
       try {
@@ -50,30 +52,105 @@ class StorageService {
           if (best == null || bytes.length < best.length) {
             best = bytes;
           }
-          if (bytes.length <= _maxImageBytes) {
+          if (bytes.length <= maxBytes) {
             return 'data:image/jpeg;base64,${base64Encode(bytes)}';
           }
         }
       } catch (_) {
-        // Try the next step or raw fallback below.
+        // Try next compression step.
       }
     }
 
-    if (best != null && best.length <= 105 * 1024) {
+    if (best != null && best.length <= maxBytes + 30 * 1024) {
       return 'data:image/jpeg;base64,${base64Encode(best)}';
     }
 
     final raw = await file.readAsBytes();
-    if (raw.length <= _maxImageBytes) {
+    if (raw.length <= maxBytes) {
       return 'data:image/jpeg;base64,${base64Encode(raw)}';
     }
 
     throw StateError(
-      'Image ${index + 1} is too large to save on the free plan '
-      '(could not compress under 100 KB). Try cropping or choosing a smaller photo.',
+      'Image ${index + 1} is too large to save '
+      '(could not compress under ${(maxBytes / 1024).round()} KB). Try a smaller photo.',
     );
   }
 
-  /// No-op for inline `data:` URIs (removed when the listing document saves).
-  Future<void> deleteByUrl(String url) async {}
+  /// Uploads/encodes one image. If [storeInSubcollection] is true (used when
+  /// uploading beyond the inline document budget for Paid 20-image listings),
+  /// saves to `listings/{listingId}/media/{mediaId}` and returns a `media:` ref.
+  Future<String> uploadListingImage({
+    required File file,
+    required String advertiserUid,
+    required String listingId,
+    required int index,
+    bool storeInSubcollection = false,
+  }) async {
+    final dataUri = await _compressToDataUri(
+      file,
+      storeInSubcollection ? _maxOverflowBytes : _maxInlineBytes,
+      index,
+    );
+
+    if (!storeInSubcollection) {
+      return dataUri;
+    }
+
+    final ref = _db
+        .collection(Collections.listings)
+        .doc(listingId)
+        .collection(Collections.media)
+        .doc();
+    await ref.set({
+      'dataUri': dataUri,
+      'advertiserUid': advertiserUid,
+      'index': index,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+    final mediaRef = 'media:$listingId/${ref.id}';
+    _mediaCache[mediaRef] = dataUri;
+    return mediaRef;
+  }
+
+  /// Loads a `media:{listingId}/{mediaId}` reference into a data URI.
+  static Future<String?> resolveMediaUri(String mediaRef) async {
+    final cached = _mediaCache[mediaRef];
+    if (cached != null) return cached;
+    if (!mediaRef.startsWith('media:')) return null;
+    final path = mediaRef.substring('media:'.length);
+    final parts = path.split('/');
+    if (parts.length != 2) return null;
+    try {
+      final snap = await FirebaseFirestore.instance
+          .collection(Collections.listings)
+          .doc(parts[0])
+          .collection(Collections.media)
+          .doc(parts[1])
+          .get();
+      final uri = snap.data()?['dataUri'] as String?;
+      if (uri != null && uri.isNotEmpty) {
+        _mediaCache[mediaRef] = uri;
+      }
+      return uri;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Deletes overflow `media:` document; no-op for inline `data:` URIs.
+  Future<void> deleteByUrl(String url) async {
+    if (!url.startsWith('media:')) return;
+    final path = url.substring('media:'.length);
+    final parts = path.split('/');
+    if (parts.length != 2) return;
+    try {
+      await _db
+          .collection(Collections.listings)
+          .doc(parts[0])
+          .collection(Collections.media)
+          .doc(parts[1])
+          .delete();
+      _mediaCache.remove(url);
+    } catch (_) {}
+  }
 }
