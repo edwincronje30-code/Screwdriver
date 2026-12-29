@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:shared/shared.dart';
@@ -127,25 +125,21 @@ class _MembersScreenState extends State<MembersScreen> {
       _mailSent = false;
     });
 
-    final picked = await FilePicker.platform.pickFiles(
+    final picked = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: const ['pdf'],
-      withData: true,
     );
-    if (picked == null || picked.files.isEmpty) return;
+    if (picked.isEmpty) return;
 
-    final file = picked.files.first;
+    final file = picked.first;
     final name = file.name;
     if (!name.toLowerCase().endsWith('.pdf')) {
       setState(() => _error = 'Only PDF files are allowed for Proof of Payment.');
       return;
     }
 
-    var bytes = file.bytes;
-    if (bytes == null && file.path != null) {
-      bytes = await File(file.path!).readAsBytes();
-    }
-    if (bytes == null || bytes.isEmpty) {
+    final bytes = await file.xFile.readAsBytes();
+    if (bytes.isEmpty) {
       setState(() => _error = 'Could not read the selected PDF file.');
       return;
     }
